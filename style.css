@@ -1153,9 +1153,36 @@ body.telugu-mode {
     display: none;
   }
 
+  /* Side-by-Side Process Steps on Mobile */
   .steps-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .step-card {
+    padding: 13px 11px;
+    border-radius: 12px;
+  }
+
+  .step-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .step-num {
+    font-size: 0.95rem;
+    padding: 4px 9px;
+    margin-bottom: 8px;
+  }
+
+  .step-card h3 {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+
+  .step-card p {
+    font-size: 0.76rem;
+    line-height: 1.38;
   }
 
   /* 2 Service Cards Per Row on Mobile */
