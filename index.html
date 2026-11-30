@@ -11,6 +11,13 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#f97316" />
+  <!-- SEO & WhatsApp Open Graph Preview (Add og:image later when custom VM icon is ready) -->
+  <meta name="description" content="VEERABHADRA MUDRANAALAYA - Custom Marriage Cards, GST Bill Books, Flex Banners, Visiting Cards & Graphic Designs in Kakinada. Inspect samples and enquire directly on WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VEERABHADRA MUDRANAALAYA" />
+  <meta property="og:title" content="VEERABHADRA MUDRANAALAYA | Wedding Cards, Flex & Bill Books" />
+  <meta property="og:description" content="Browse Marriage Cards, GST Bill Books, Flex Banners & Visiting Cards with full specifications, calculate Flex Sq. Ft., and enquire directly on WhatsApp." />
+  <meta property="og:url" content="https://veerabhadra-mudranaalaya.vercel.app/" />
 </head>
 <body>
 
@@ -315,6 +322,17 @@
           </div>
         </div>
       </div>
+      <!-- Customer Reference Photo Prompt Box -->
+        <div class="ref-photo-box">
+          <div class="ref-photo-icon"><i class="fa-solid fa-camera"></i></div>
+          <div class="ref-photo-text">
+            <strong data-i18n="refTitle">Have a Sample Card or Rough Sketch?</strong>
+            <p data-i18n="refDesc">Take a photo of your existing bill book, wedding card sample, or handwritten text and send it directly to us on WhatsApp.</p>
+            <button type="button" class="btn btn-secondary ref-wa-btn" id="sendRefPhotoBtn">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="refBtn">Send Reference Photo on WhatsApp</span>
+            </button>
+          </div>
+        </div>
 
       <form class="inquiry-form" id="inquiryForm">
         <h3 data-i18n="frmTitle">Quick WhatsApp Enquiry</h3>
@@ -348,7 +366,7 @@
     <div class="container footer-content">
       <p>
         &copy; <span id="year"></span> <strong id="shopNameFooter">VEERABHADRA MUDRANAALAYA</strong>. All Rights Reserved.
-        <span style="font-size: 0.78rem; color: #f97316; margin-left: 6px; font-weight: 700;">• v3.0</span>
+        <span style="font-size: 0.78rem; color: #f97316; margin-left: 6px; font-weight: 700;">• v3.1</span>
       </p>
       <div class="footer-links">
         <a href="#" class="direct-wa-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
@@ -402,6 +420,9 @@
           <div class="modal-actions">
             <button class="btn btn-primary btn-full" id="modalWaBtn">
               <i class="fa-brands fa-whatsapp"></i> Enquire About This Design on WhatsApp
+            </button>
+            <button type="button" class="btn btn-secondary btn-full" id="modalRefPhotoBtn">
+              <i class="fa-solid fa-camera"></i> <span data-i18n="refBtn">Send Reference Photo on WhatsApp</span>
             </button>
             <a href="#" class="btn btn-outline btn-full direct-call-btn">
               <i class="fa-solid fa-phone"></i> Call Shop Directly

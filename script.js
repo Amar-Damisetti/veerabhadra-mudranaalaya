@@ -6,6 +6,7 @@ const SHOP_CONFIG = {
   whatsappNumber: "918332929932", // Replace with real 91 + 10-digit WhatsApp number
   phoneDisplay: "+91 8332929932",
   address: "Majestic street, Kakinada, Andhra Pradesh"
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada" // Replace with exact Google Maps share link anytime
 };
 
 // ==========================================
@@ -89,7 +90,11 @@ const I18N = {
     frmType: "Design Type",
     frmDetails: "Size / Quantity / Details",
     frmSubmit: "Send Details on WhatsApp",
-    floatChat: "Chat Now"
+    floatChat: "Chat Now",
+    btnDirections: "Get Shop Directions",
+    refTitle: "Have a Sample Card or Rough Sketch?",
+    refDesc: "Take a photo of your existing bill book, wedding card sample, or handwritten text and send it directly to us on WhatsApp.",
+    refBtn: "Send Reference Photo on WhatsApp"
   },
   te: {
     navServices: "సేవలు",
@@ -166,7 +171,11 @@ const I18N = {
     frmType: "డిజైన్ రకం",
     frmDetails: "సైజు / సంఖ్య / వివరాలు",
     frmSubmit: "WhatsApp లో వివరాలు పంపండి",
-    floatChat: "చాట్ చేయండి"
+    floatChat: "చాట్ చేయండి",
+    btnDirections: "షాప్ లొకేషన్ (Google Maps)",
+    refTitle: "మీ దగ్గర నమూనా కార్డ్ లేదా చిత్తు కాగితం ఉందా?",
+    refDesc: "మీ పాత బిల్ బుక్, పెళ్లి కార్డ్ నమూనా లేదా చేతితో రాసిన వివరాలను ఫోటో తీసి నేరుగా మా WhatsApp కు పంపండి.",
+    refBtn: "WhatsApp లో రిఫరెన్స్ ఫోటో పంపండి"
   }
 };
 
@@ -357,6 +366,29 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("displayWaNumber").textContent = SHOP_CONFIG.phoneDisplay;
   document.getElementById("displayCallNumber").textContent = SHOP_CONFIG.phoneDisplay;
   document.getElementById("displayAddress").textContent = SHOP_CONFIG.address;
+  const directionsBtn = document.getElementById("shopDirectionsBtn");
+  if (directionsBtn) {
+    directionsBtn.setAttribute("href", SHOP_CONFIG.mapsUrl);
+  }
+
+  const sendRefPhotoBtn = document.getElementById("sendRefPhotoBtn");
+  if (sendRefPhotoBtn) {
+    sendRefPhotoBtn.addEventListener("click", () => {
+      openWhatsApp(
+        `Hello *${SHOP_CONFIG.shopName}*! I am sending a reference photo / sample image for my printing design requirement.`
+      );
+    });
+  }
+
+  const modalRefPhotoBtn = document.getElementById("modalRefPhotoBtn");
+  if (modalRefPhotoBtn) {
+    modalRefPhotoBtn.addEventListener("click", () => {
+      const refCode = activeSample ? ` (similar to *${activeSample.code}*)` : "";
+      openWhatsApp(
+        `Hello *${SHOP_CONFIG.shopName}*! I am sending my reference photo / text details${refCode} for a custom design.`
+      );
+    });
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Language Toggle Button

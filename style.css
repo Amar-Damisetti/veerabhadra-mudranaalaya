@@ -868,6 +868,71 @@ body.telugu-mode {
   flex-shrink: 0;
 }
 
+/* Shop Directions Link & Reference Photo Prompt */
+.directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-decoration: none;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  padding: 5px 11px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.directions-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.ref-photo-box {
+  margin-top: 20px;
+  background: var(--primary-light);
+  border: 1.5px dashed var(--primary);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ref-photo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ref-photo-text strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.ref-photo-text p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.ref-wa-btn {
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  background: #fff;
+}
+
 .inquiry-form {
   background: #fff;
   border: 1px solid var(--primary-border);
@@ -977,7 +1042,7 @@ body.telugu-mode {
 }
 
 @media (max-width: 768px) {
-/* Two-row mobile header so shop name stays clean and unbroken */
+  /* Two-row mobile header so shop name stays clean and unbroken */
   .nav-content {
     flex-wrap: wrap;
     padding: 10px 0 8px;
