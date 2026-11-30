@@ -5,8 +5,8 @@ const SHOP_CONFIG = {
   shopName: "VEERABHADRA MUDRANAALAYA",
   whatsappNumber: "918332929932", // Replace with real 91 + 10-digit WhatsApp number
   phoneDisplay: "+91 8332929932",
-  address: "Majestic street, Kakinada, Andhra Pradesh"
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada" // Replace with exact Google Maps share link anytime
+  address: "Majestic street, Kakinada, Andhra Pradesh",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada"
 };
 
 // ==========================================
@@ -85,16 +85,16 @@ const I18N = {
     infoCall: "Direct Phone Call",
     infoLoc: "Shop Location",
     infoHrs: "Working Hours",
+    btnDirections: "Get Shop Directions",
+    refTitle: "Have a Sample Card or Rough Sketch?",
+    refDesc: "Take a photo of your existing bill book, wedding card sample, or handwritten text and send it directly to us on WhatsApp.",
+    refBtn: "Send Reference Photo on WhatsApp",
     frmTitle: "Quick WhatsApp Enquiry",
     frmName: "Your Name",
     frmType: "Design Type",
     frmDetails: "Size / Quantity / Details",
     frmSubmit: "Send Details on WhatsApp",
-    floatChat: "Chat Now",
-    btnDirections: "Get Shop Directions",
-    refTitle: "Have a Sample Card or Rough Sketch?",
-    refDesc: "Take a photo of your existing bill book, wedding card sample, or handwritten text and send it directly to us on WhatsApp.",
-    refBtn: "Send Reference Photo on WhatsApp"
+    floatChat: "Chat Now"
   },
   te: {
     navServices: "సేవలు",
@@ -166,16 +166,16 @@ const I18N = {
     infoCall: "నేరుగా ఫోన్ కాల్",
     infoLoc: "షాప్ చిరునామా",
     infoHrs: "పని వేళలు",
+    btnDirections: "షాప్ లొకేషన్ (Google Maps)",
+    refTitle: "మీ దగ్గర నమూనా కార్డ్ లేదా చిత్తు కాగితం ఉందా?",
+    refDesc: "మీ పాత బిల్ బుక్, పెళ్లి కార్డ్ నమూనా లేదా చేతితో రాసిన వివరాలను ఫోటో తీసి నేరుగా మా WhatsApp కు పంపండి.",
+    refBtn: "WhatsApp లో రిఫరెన్స్ ఫోటో పంపండి",
     frmTitle: "త్వరిత WhatsApp ఎంక్వైరీ",
     frmName: "మీ పేరు",
     frmType: "డిజైన్ రకం",
     frmDetails: "సైజు / సంఖ్య / వివరాలు",
     frmSubmit: "WhatsApp లో వివరాలు పంపండి",
-    floatChat: "చాట్ చేయండి",
-    btnDirections: "షాప్ లొకేషన్ (Google Maps)",
-    refTitle: "మీ దగ్గర నమూనా కార్డ్ లేదా చిత్తు కాగితం ఉందా?",
-    refDesc: "మీ పాత బిల్ బుక్, పెళ్లి కార్డ్ నమూనా లేదా చేతితో రాసిన వివరాలను ఫోటో తీసి నేరుగా మా WhatsApp కు పంపండి.",
-    refBtn: "WhatsApp లో రిఫరెన్స్ ఫోటో పంపండి"
+    floatChat: "చాట్ చేయండి"
   }
 };
 
@@ -344,7 +344,8 @@ function applyLanguage(lang) {
   const dict = I18N[lang];
 
   document.body.classList.toggle("telugu-mode", lang === "te");
-  document.getElementById("langToggleText").textContent = lang === "en" ? "తెలుగు" : "English";
+  const toggleText = document.getElementById("langToggleText");
+  if (toggleText) toggleText.textContent = lang === "en" ? "తెలుగు" : "English";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -361,11 +362,21 @@ function applyLanguage(lang) {
 // 6. INITIALIZE PAGE DATA & LISTENERS
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("shopNameNav").textContent = SHOP_CONFIG.shopName;
-  document.getElementById("shopNameFooter").textContent = SHOP_CONFIG.shopName;
-  document.getElementById("displayWaNumber").textContent = SHOP_CONFIG.phoneDisplay;
-  document.getElementById("displayCallNumber").textContent = SHOP_CONFIG.phoneDisplay;
-  document.getElementById("displayAddress").textContent = SHOP_CONFIG.address;
+  const shopNav = document.getElementById("shopNameNav");
+  const shopFooter = document.getElementById("shopNameFooter");
+  const waDisplay = document.getElementById("displayWaNumber");
+  const callDisplay = document.getElementById("displayCallNumber");
+  const addrDisplay = document.getElementById("displayAddress");
+  const yearEl = document.getElementById("year");
+
+  if (shopNav) shopNav.textContent = SHOP_CONFIG.shopName;
+  if (shopFooter) shopFooter.textContent = SHOP_CONFIG.shopName;
+  if (waDisplay) waDisplay.textContent = SHOP_CONFIG.phoneDisplay;
+  if (callDisplay) callDisplay.textContent = SHOP_CONFIG.phoneDisplay;
+  if (addrDisplay) addrDisplay.textContent = SHOP_CONFIG.address;
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Shop Directions & Reference Photo Buttons
   const directionsBtn = document.getElementById("shopDirectionsBtn");
   if (directionsBtn) {
     directionsBtn.setAttribute("href", SHOP_CONFIG.mapsUrl);
@@ -389,12 +400,14 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
   }
-  document.getElementById("year").textContent = new Date().getFullYear();
 
   // Language Toggle Button
-  document.getElementById("langToggleBtn").addEventListener("click", () => {
-    applyLanguage(currentLang === "en" ? "te" : "en");
-  });
+  const langBtn = document.getElementById("langToggleBtn");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "te" : "en");
+    });
+  }
 
   // Direct WhatsApp & Call Buttons
   document.querySelectorAll(".direct-wa-btn").forEach((btn) => {
@@ -422,26 +435,32 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mobile Menu Toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-  });
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  }
 
   // Live Search Input
   const searchInput = document.getElementById("sampleSearchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
 
-  searchInput.addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim().toLowerCase();
-    clearSearchBtn.style.display = searchQuery ? "grid" : "none";
-    renderSamples();
-  });
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? "grid" : "none";
+      renderSamples();
+    });
+  }
 
-  clearSearchBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    searchQuery = "";
-    clearSearchBtn.style.display = "none";
-    renderSamples();
-  });
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.style.display = "none";
+      renderSamples();
+    });
+  }
 
   // Filter Tabs
   document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -453,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Initial Render
+  // Render Samples Immediately
   renderSamples();
 
   // Flex Size Calculator Setup
@@ -463,68 +482,83 @@ document.addEventListener("DOMContentLoaded", () => {
   const qtyInput = document.getElementById("flexQty");
 
   function updateFlexCalculator() {
+    if (!widthInput || !heightInput || !qtyInput) return;
     const w = Math.max(0, parseFloat(widthInput.value) || 0);
     const h = Math.max(0, parseFloat(heightInput.value) || 0);
     const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
     const totalSqFt = +(w * h * qty).toFixed(2);
 
-    document.getElementById("flexTotalSqft").textContent = `${totalSqFt} Sq. Ft.`;
-    document.getElementById("flexDimSummary").textContent = `(${w} ft × ${h} ft × ${qty} qty)`;
+    const totalEl = document.getElementById("flexTotalSqft");
+    const summaryEl = document.getElementById("flexDimSummary");
+    if (totalEl) totalEl.textContent = `${totalSqFt} Sq. Ft.`;
+    if (summaryEl) summaryEl.textContent = `(${w} ft × ${h} ft × ${qty} qty)`;
   }
 
   [widthInput, heightInput, qtyInput].forEach((el) => {
-    el.addEventListener("input", updateFlexCalculator);
+    if (el) el.addEventListener("input", updateFlexCalculator);
   });
 
-  document.getElementById("sendFlexCalcWaBtn").addEventListener("click", () => {
-    const w = Math.max(1, parseFloat(widthInput.value) || 10);
-    const h = Math.max(1, parseFloat(heightInput.value) || 4);
-    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-    const mat = matSelect.value;
-    const totalSqFt = +(w * h * qty).toFixed(2);
+  const sendCalcBtn = document.getElementById("sendFlexCalcWaBtn");
+  if (sendCalcBtn) {
+    sendCalcBtn.addEventListener("click", () => {
+      const w = Math.max(1, parseFloat(widthInput.value) || 10);
+      const h = Math.max(1, parseFloat(heightInput.value) || 4);
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      const mat = matSelect ? matSelect.value : "Normal Flex";
+      const totalSqFt = +(w * h * qty).toFixed(2);
 
-    openWhatsApp(
-      `Hello *${SHOP_CONFIG.shopName}*! I calculated a Flex/Banner size on your website:\n\n` +
-      `• *Dimensions:* ${w} ft × ${h} ft\n` +
-      `• *Quantity:* ${qty}\n` +
-      `• *Total Area:* ${totalSqFt} Sq. Ft.\n` +
-      `• *Material:* ${mat}\n\n` +
-      `Please share design & printing price details.`
-    );
-  });
+      openWhatsApp(
+        `Hello *${SHOP_CONFIG.shopName}*! I calculated a Flex/Banner size on your website:\n\n` +
+        `• *Dimensions:* ${w} ft × ${h} ft\n` +
+        `• *Quantity:* ${qty}\n` +
+        `• *Total Area:* ${totalSqFt} Sq. Ft.\n` +
+        `• *Material:* ${mat}\n\n` +
+        `Please share design & printing price details.`
+      );
+    });
+  }
 
   // Modal Close & WhatsApp Events
   const modal = document.getElementById("sampleModal");
-  document.getElementById("closeModalBtn").addEventListener("click", closeSampleDetails);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeSampleDetails();
-  });
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  if (closeModalBtn) closeModalBtn.addEventListener("click", closeSampleDetails);
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSampleDetails();
+    });
+  }
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeSampleDetails();
   });
 
-  document.getElementById("modalWaBtn").addEventListener("click", () => {
-    if (!activeSample) return;
-    openWhatsApp(
-      `Hello *${SHOP_CONFIG.shopName}*! I checked the full details for sample *${activeSample.code} - ${activeSample.title}* (${activeSample.size}, ${activeSample.material}) on your website and would like to enquire.`
-    );
-  });
+  const modalWaBtn = document.getElementById("modalWaBtn");
+  if (modalWaBtn) {
+    modalWaBtn.addEventListener("click", () => {
+      if (!activeSample) return;
+      openWhatsApp(
+        `Hello *${SHOP_CONFIG.shopName}*! I checked the full details for sample *${activeSample.code} - ${activeSample.title}* (${activeSample.size}, ${activeSample.material}) on your website and would like to enquire.`
+      );
+    });
+  }
 
   // Quick WhatsApp Form
-  document.getElementById("inquiryForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("custName").value.trim();
-    const type = document.getElementById("designType").value;
-    const details = document.getElementById("designDetails").value.trim();
+  const inquiryForm = document.getElementById("inquiryForm");
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const type = document.getElementById("designType").value;
+      const details = document.getElementById("designDetails").value.trim();
 
-    openWhatsApp(
-      `Hello *${SHOP_CONFIG.shopName}*!\n` +
-      `I would like to place a design enquiry:\n\n` +
-      `• *Name:* ${name}\n` +
-      `• *Design Type:* ${type}\n` +
-      `• *Details:* ${details}`
-    );
-  });
+      openWhatsApp(
+        `Hello *${SHOP_CONFIG.shopName}*!\n` +
+        `I would like to place a design enquiry:\n\n` +
+        `• *Name:* ${name}\n` +
+        `• *Design Type:* ${type}\n` +
+        `• *Details:* ${details}`
+      );
+    });
+  }
 });
 
 // ==========================================
@@ -532,6 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ==========================================
 function renderSamples() {
   const grid = document.getElementById("samplesGrid");
+  if (!grid) return;
   const dict = I18N[currentLang];
 
   const filtered = DESIGN_SAMPLES.filter((item) => {
@@ -602,9 +637,11 @@ function openSampleDetails(code) {
   activeSample = item;
 
   const visualBox = document.getElementById("modalVisual");
-  visualBox.innerHTML = item.image
-    ? `<img src="${item.image}" alt="${item.title}" />`
-    : `<i class="${item.icon}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
+  if (visualBox) {
+    visualBox.innerHTML = item.image
+      ? `<img src="${item.image}" alt="${item.title}" />`
+      : `<i class="${item.icon}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
+  }
 
   document.getElementById("modalCategory").textContent =
     currentLang === "te" ? item.categoryLabelTe : item.categoryLabel;
@@ -622,16 +659,20 @@ function openSampleDetails(code) {
     .join("");
 
   const modal = document.getElementById("sampleModal");
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  if (modal) {
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
 }
 
 function closeSampleDetails() {
   const modal = document.getElementById("sampleModal");
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
+  if (modal) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
 }
 
 // ==========================================
