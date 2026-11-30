@@ -977,20 +977,42 @@ body.telugu-mode {
 }
 
 @media (max-width: 768px) {
+/* Two-row mobile header so shop name stays clean and unbroken */
+  .nav-content {
+    flex-wrap: wrap;
+    padding: 10px 0 8px;
+    gap: 8px;
+  }
+
   .brand {
-    font-size: 0.8rem;
-    gap: 6px;
+    flex: 1 1 100%;
+    font-size: 0.96rem;
+    gap: 8px;
+  }
+
+  .brand-text {
+    word-break: normal;
+    overflow-wrap: normal;
+    letter-spacing: 0.2px;
   }
 
   .brand-icon {
     width: 30px;
     height: 30px;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
   }
 
   .nav-actions .btn {
-    padding: 7px 9px;
-    font-size: 0.84rem;
+    padding: 6px 10px;
+    font-size: 0.82rem;
   }
 
   .nav-actions .btn span {
@@ -999,8 +1021,8 @@ body.telugu-mode {
 
   /* Keep Telugu / English label visible in navbar */
   .btn-lang {
-    padding: 6px 9px;
-    font-size: 0.78rem;
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .nav-links {
@@ -1013,6 +1035,7 @@ body.telugu-mode {
     flex-direction: column;
     gap: 0;
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
   }
 
   .nav-links.open {
