@@ -4,9 +4,10 @@
 const SHOP_CONFIG = {
   shopName: "VEERABHADRA MUDRANAALAYA",
   whatsappNumber: "918332929932", // Replace with real 91 + 10-digit WhatsApp number
-  phoneDisplay: "+91 8332929932",
+  phoneDisplay: "+91 83332929932",
   address: "Majestic street, Kakinada, Andhra Pradesh",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada"
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
+  scriptUrl: "https://script.google.com/macros/s/AKfycby4KCGp4FbJa0-CWeGgd1PTOMz85_LaGDsAbEMAwuBe4qjAejy6jTDhekL-PGnwqYVH/exec"
 };
 
 // ==========================================
@@ -180,9 +181,9 @@ const I18N = {
 };
 
 // ==========================================
-// 3. SAMPLE PORTFOLIO DATA WITH TELUGU SUPPORT
+// 3. DEFAULT SAMPLES (FALLBACK + ADMIN IMPORT)
 // ==========================================
-const DESIGN_SAMPLES = [
+const DEFAULT_SAMPLES = [
   {
     code: "WC-101",
     category: "wedding",
@@ -205,7 +206,8 @@ const DESIGN_SAMPLES = [
       "2 rounds of proof corrections before printing"
     ],
     icon: "fa-solid fa-envelope-open-text",
-    image: ""
+    image: "",
+    inStock: true
   },
   {
     code: "WC-102",
@@ -228,7 +230,8 @@ const DESIGN_SAMPLES = [
       "Color theme customization to match event decor"
     ],
     icon: "fa-solid fa-heart",
-    image: ""
+    image: "",
+    inStock: true
   },
   {
     code: "BB-201",
@@ -251,7 +254,8 @@ const DESIGN_SAMPLES = [
       "1+1 (Duplicate) or 1+2 (Triplicate) copy options"
     ],
     icon: "fa-solid fa-file-invoice-dollar",
-    image: ""
+    image: "",
+    inStock: true
   },
   {
     code: "BB-202",
@@ -274,7 +278,8 @@ const DESIGN_SAMPLES = [
       "Draft preview shared on WhatsApp before print"
     ],
     icon: "fa-solid fa-receipt",
-    image: ""
+    image: "",
+    inStock: true
   },
   {
     code: "FL-301",
@@ -297,7 +302,8 @@ const DESIGN_SAMPLES = [
       "Telugu & English bold display fonts"
     ],
     icon: "fa-solid fa-panorama",
-    image: ""
+    image: "",
+    inStock: true
   },
   {
     code: "BR-401",
@@ -320,16 +326,35 @@ const DESIGN_SAMPLES = [
       "Print-ready CMYK source file"
     ],
     icon: "fa-solid fa-id-card",
-    image: ""
+    image: "",
+    inStock: true
   }
 ];
 
+let DESIGN_SAMPLES = [...DEFAULT_SAMPLES];
 let activeSample = null;
 let activeCategory = "all";
 let searchQuery = "";
 
 // ==========================================
-// 4. HELPER: OPEN WHATSAPP
+// 4. SYNC SAMPLES FROM GOOGLE SHEETS
+// ==========================================
+async function syncSamplesFromSheet() {
+  if (!SHOP_CONFIG.scriptUrl || SHOP_CONFIG.scriptUrl.includes("PASTE_YOUR")) return;
+  try {
+    const res = await fetch(`${SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.samples) && data.samples.length > 0) {
+      DESIGN_SAMPLES = data.samples.filter((s) => s.inStock !== false);
+      renderSamples();
+    }
+  } catch (err) {
+    console.warn("Using default samples (Sheet offline or empty):", err);
+  }
+}
+
+// ==========================================
+// 5. HELPER: OPEN WHATSAPP
 // ==========================================
 function openWhatsApp(message) {
   const encodedMsg = encodeURIComponent(message);
@@ -337,7 +362,7 @@ function openWhatsApp(message) {
 }
 
 // ==========================================
-// 5. LANGUAGE SWITCHER LOGIC (EN <-> తెలుగు)
+// 6. LANGUAGE SWITCHER LOGIC (EN <-> తెలుగు)
 // ==========================================
 function applyLanguage(lang) {
   currentLang = lang;
@@ -359,28 +384,27 @@ function applyLanguage(lang) {
 }
 
 // ==========================================
-// 6. INITIALIZE PAGE DATA & LISTENERS
+// 7. INITIALIZE PAGE DATA & LISTENERS
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   const shopNav = document.getElementById("shopNameNav");
+  if (!shopNav) return; // Prevents storefront scripts from running on admin.html
+
   const shopFooter = document.getElementById("shopNameFooter");
   const waDisplay = document.getElementById("displayWaNumber");
   const callDisplay = document.getElementById("displayCallNumber");
   const addrDisplay = document.getElementById("displayAddress");
   const yearEl = document.getElementById("year");
 
-  if (shopNav) shopNav.textContent = SHOP_CONFIG.shopName;
+  shopNav.textContent = SHOP_CONFIG.shopName;
   if (shopFooter) shopFooter.textContent = SHOP_CONFIG.shopName;
   if (waDisplay) waDisplay.textContent = SHOP_CONFIG.phoneDisplay;
   if (callDisplay) callDisplay.textContent = SHOP_CONFIG.phoneDisplay;
   if (addrDisplay) addrDisplay.textContent = SHOP_CONFIG.address;
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Shop Directions & Reference Photo Buttons
   const directionsBtn = document.getElementById("shopDirectionsBtn");
-  if (directionsBtn) {
-    directionsBtn.setAttribute("href", SHOP_CONFIG.mapsUrl);
-  }
+  if (directionsBtn) directionsBtn.setAttribute("href", SHOP_CONFIG.mapsUrl);
 
   const sendRefPhotoBtn = document.getElementById("sendRefPhotoBtn");
   if (sendRefPhotoBtn) {
@@ -401,7 +425,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Language Toggle Button
   const langBtn = document.getElementById("langToggleBtn");
   if (langBtn) {
     langBtn.addEventListener("click", () => {
@@ -409,7 +432,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Direct WhatsApp & Call Buttons
   document.querySelectorAll(".direct-wa-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -432,7 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Mobile Menu Toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   if (menuToggle && navLinks) {
@@ -441,7 +462,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Live Search Input
   const searchInput = document.getElementById("sampleSearchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
 
@@ -462,7 +482,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Filter Tabs
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -472,8 +491,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Render Samples Immediately
   renderSamples();
+  syncSamplesFromSheet();
 
   // Flex Size Calculator Setup
   const widthInput = document.getElementById("flexWidth");
@@ -518,7 +537,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Modal Close & WhatsApp Events
   const modal = document.getElementById("sampleModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
   if (closeModalBtn) closeModalBtn.addEventListener("click", closeSampleDetails);
@@ -541,7 +559,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Quick WhatsApp Form
   const inquiryForm = document.getElementById("inquiryForm");
   if (inquiryForm) {
     inquiryForm.addEventListener("submit", (e) => {
@@ -562,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ==========================================
-// 7. RENDER SAMPLES (WITH CATEGORY + LIVE SEARCH)
+// 8. RENDER SAMPLES (WITH CATEGORY + LIVE SEARCH)
 // ==========================================
 function renderSamples() {
   const grid = document.getElementById("samplesGrid");
@@ -599,9 +616,9 @@ function renderSamples() {
 
   grid.innerHTML = filtered
     .map((item) => {
-      const catText = currentLang === "te" ? item.categoryLabelTe : item.categoryLabel;
-      const titleText = currentLang === "te" ? item.titleTe : item.title;
-      const descText = currentLang === "te" ? item.shortDescTe : item.shortDesc;
+      const catText = currentLang === "te" ? (item.categoryLabelTe || item.categoryLabel) : item.categoryLabel;
+      const titleText = currentLang === "te" ? (item.titleTe || item.title) : item.title;
+      const descText = currentLang === "te" ? (item.shortDescTe || item.shortDesc) : item.shortDesc;
 
       return `
       <div class="sample-card" onclick="openSampleDetails('${item.code}')">
@@ -610,7 +627,7 @@ function renderSamples() {
           ${
             item.image
               ? `<img src="${item.image}" alt="${titleText}" />`
-              : `<i class="${item.icon}"></i><span>${dict.viewDetailsBtn}</span>`
+              : `<i class="${item.icon || "fa-solid fa-print"}"></i><span>${dict.viewDetailsBtn}</span>`
           }
         </div>
         <div class="sample-body">
@@ -640,21 +657,24 @@ function openSampleDetails(code) {
   if (visualBox) {
     visualBox.innerHTML = item.image
       ? `<img src="${item.image}" alt="${item.title}" />`
-      : `<i class="${item.icon}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
+      : `<i class="${item.icon || "fa-solid fa-print"}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
   }
 
   document.getElementById("modalCategory").textContent =
-    currentLang === "te" ? item.categoryLabelTe : item.categoryLabel;
+    currentLang === "te" ? (item.categoryLabelTe || item.categoryLabel) : item.categoryLabel;
   document.getElementById("modalCode").textContent = item.code;
   document.getElementById("modalTitle").textContent =
-    currentLang === "te" ? item.titleTe : item.title;
-  document.getElementById("modalDesc").textContent = item.fullDesc;
+    currentLang === "te" ? (item.titleTe || item.title) : item.title;
+  document.getElementById("modalDesc").textContent = item.fullDesc || item.shortDesc;
   document.getElementById("modalSize").textContent = item.size;
   document.getElementById("modalMaterial").textContent = item.material;
   document.getElementById("modalTime").textContent = item.turnaround;
   document.getElementById("modalPrice").textContent = item.priceInfo;
 
-  document.getElementById("modalIncludesList").innerHTML = item.includes
+  const incList = Array.isArray(item.includes) && item.includes.length > 0
+    ? item.includes
+    : ["Custom layout & proof preview on WhatsApp"];
+  document.getElementById("modalIncludesList").innerHTML = incList
     .map((point) => `<li>${point}</li>`)
     .join("");
 
@@ -676,7 +696,7 @@ function closeSampleDetails() {
 }
 
 // ==========================================
-// 8. PWA INSTALL BUTTON & AUTO-UPDATE ENGINE
+// 9. PWA INSTALL BUTTON & AUTO-UPDATE ENGINE
 // ==========================================
 let deferredInstallPrompt = null;
 const installBtn = document.getElementById("installAppBtn");
