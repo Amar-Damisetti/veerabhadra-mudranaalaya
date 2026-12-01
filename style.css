@@ -691,7 +691,7 @@ body.telugu-mode {
 }
 
 .modal-visual {
-  min-height: 200px;
+  min-height: 220px;
   background: linear-gradient(135deg, #fff7ed, #ffedd5);
   border: 1px solid var(--primary-border);
   border-radius: 14px;
@@ -699,14 +699,57 @@ body.telugu-mode {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 14px;
+  gap: 10px;
 }
 
-.modal-visual img {
+.modal-visual img#modalMainImage {
   width: 100%;
-  max-height: 260px;
+  max-height: 250px;
   object-fit: cover;
   border-radius: 10px;
+  background: #fff;
+}
+
+.modal-thumbs-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.modal-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 9px;
+  padding: 4px;
+  cursor: pointer;
+  width: 74px;
+  transition: all 0.2s ease;
+}
+
+.modal-thumb-btn.active {
+  border-color: var(--primary);
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.2);
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.modal-thumb-btn span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.1;
 }
 
 .modal-visual i {

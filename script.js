@@ -647,17 +647,48 @@ function renderSamples() {
     .join("");
 }
 
+function switchModalPhoto(btnEl, imgSrc) {
+  const mainImg = document.getElementById("modalMainImage");
+  if (mainImg) mainImg.src = imgSrc;
+  document.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+}
+
 function openSampleDetails(code) {
   const item = DESIGN_SAMPLES.find((s) => s.code === code);
   if (!item) return;
 
   activeSample = item;
 
+  const imgs = Array.isArray(item.images) && item.images.length > 0
+    ? item.images
+    : [item.image, item.image2, item.image3].filter((u) => u && String(u).trim() !== "");
+
+  const viewLabels = currentLang === "te"
+    ? ["ముందు / కవర్", "లోపల / వెనుక", "కవర్ / వివరాలు"]
+    : ["Front / Cover", "Inner / Back", "Envelope / Detail"];
+
   const visualBox = document.getElementById("modalVisual");
   if (visualBox) {
-    visualBox.innerHTML = item.image
-      ? `<img src="${item.image}" alt="${item.title}" />`
-      : `<i class="${item.icon || "fa-solid fa-print"}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
+    if (imgs.length > 0) {
+      const thumbsHtml = imgs.length > 1
+        ? `<div class="modal-thumbs-row">
+            ${imgs
+              .map(
+                (src, idx) => `
+              <button type="button" class="modal-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchModalPhoto(this, '${src}')">
+                <img src="${src}" alt="${viewLabels[idx] || `View ${idx + 1}`}" />
+                <span>${viewLabels[idx] || `Photo ${idx + 1}`}</span>
+              </button>`
+              )
+              .join("")}
+          </div>`
+        : "";
+
+      visualBox.innerHTML = `<img id="modalMainImage" src="${imgs[0]}" alt="${item.title}" />${thumbsHtml}`;
+    } else {
+      visualBox.innerHTML = `<i class="${item.icon || "fa-solid fa-print"}"></i><strong>${item.code}</strong><span style="color:#52525b;font-size:0.9rem;">Sample Preview</span>`;
+    }
   }
 
   document.getElementById("modalCategory").textContent =

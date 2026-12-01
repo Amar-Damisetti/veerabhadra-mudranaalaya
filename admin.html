@@ -52,7 +52,7 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: #fff; color: var(--primary-dark); border-color: var(--primary-border); }
-    .btn-danger { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .btn-danger { background: #fef2e2; color: #dc2626; border-color: #fecaca; }
     .btn-sm { padding: 7px 10px; font-size: 0.78rem; }
 
     /* PIN Lock Screen */
@@ -90,11 +90,51 @@
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-family: inherit; font-size: 15px; background: #fff;
     }
-    .photo-preview-box {
-      display: flex; align-items: center; gap: 12px; background: var(--primary-light);
-      border: 1px dashed var(--primary); padding: 10px; border-radius: 10px;
+
+    /* 3-Slot Multi-Photo Upload Grid */
+    .multi-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 4px;
     }
-    .photo-preview-box img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; background: #fff; }
+    .photo-slot {
+      background: var(--primary-light);
+      border: 1.5px dashed var(--primary-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: center;
+    }
+    .photo-slot-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .slot-preview {
+      width: 100%;
+      height: 110px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    .slot-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slot-file-input {
+      font-size: 0.74rem;
+      padding: 6px;
+    }
+
     .status-banner {
       background: #fff7ed; border: 1px solid var(--primary-border); color: var(--primary-dark);
       padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; margin-top: 14px;
@@ -117,10 +157,11 @@
     }
     .pill-live { background: #dcfce7; color: #166534; }
     .pill-hidden { background: #fee2e2; color: #991b1b; }
+    .pill-photos { background: #fff7ed; color: #c2410c; border: 1px solid var(--primary-border); }
     .admin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 
     @media (max-width: 720px) {
-      .form-grid, .sample-list { grid-template-columns: 1fr; }
+      .form-grid, .sample-list, .multi-photo-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -226,16 +267,31 @@
             <input type="text" id="fIncludes" placeholder="Matching envelope included || Free WhatsApp e-invite || 2 proof revisions" />
           </div>
 
+          <!-- 3-Photo Upload Slots -->
           <div class="form-group full">
-            <label for="fPhotoInput">Upload Real Printed Photo (Auto-compressed for Google Sheets)</label>
-            <input type="file" id="fPhotoInput" accept="image/*" />
-            <div class="photo-preview-box" style="margin-top: 6px;">
-              <img id="photoPreviewImg" src="" alt="Preview" style="display: none;" />
-              <div style="font-size: 0.82rem; color: var(--muted);">
-                <strong id="photoStatusLabel">No photo selected (Default category icon will show)</strong><br />
-                <span>Tip: Use 9:16 or clear close-up photos of printed cards/flexes.</span>
+            <label>Upload Up to 3 Photos (Front / Cover, Inner Leaf / Back, Envelope / Close-up)</label>
+            <div class="multi-photo-grid">
+              <!-- Slot 1 -->
+              <div class="photo-slot">
+                <div class="photo-slot-title">Photo 1: Front / Cover</div>
+                <div class="slot-preview" id="slotPreview0">No photo</div>
+                <input type="file" accept="image/*" class="slot-file-input" id="slotInput0" onchange="handleSlotUpload(0, this)" />
+                <button type="button" class="btn btn-danger btn-sm" id="slotClear0" style="display:none;" onclick="clearSlotPhoto(0)">Remove</button>
               </div>
-              <button type="button" class="btn btn-danger btn-sm" id="clearPhotoBtn" style="display: none; margin-left: auto;">Remove</button>
+              <!-- Slot 2 -->
+              <div class="photo-slot">
+                <div class="photo-slot-title">Photo 2: Inner / Back</div>
+                <div class="slot-preview" id="slotPreview1">Optional</div>
+                <input type="file" accept="image/*" class="slot-file-input" id="slotInput1" onchange="handleSlotUpload(1, this)" />
+                <button type="button" class="btn btn-danger btn-sm" id="slotClear1" style="display:none;" onclick="clearSlotPhoto(1)">Remove</button>
+              </div>
+              <!-- Slot 3 -->
+              <div class="photo-slot">
+                <div class="photo-slot-title">Photo 3: Envelope / Detail</div>
+                <div class="slot-preview" id="slotPreview2">Optional</div>
+                <input type="file" accept="image/*" class="slot-file-input" id="slotInput2" onchange="handleSlotUpload(2, this)" />
+                <button type="button" class="btn btn-danger btn-sm" id="slotClear2" style="display:none;" onclick="clearSlotPhoto(2)">Remove</button>
+              </div>
             </div>
           </div>
 
@@ -274,11 +330,59 @@
     };
 
     let adminPin = sessionStorage.getItem("vm_admin_pin") || "";
-    let uploadedBase64 = "";
+    let slotImages = ["", "", ""];
     let sheetSamples = [];
 
     function setStatus(msg) {
       document.getElementById("syncStatusText").textContent = msg;
+    }
+
+    function updateSlotUI(idx) {
+      const box = document.getElementById(`slotPreview${idx}`);
+      const clearBtn = document.getElementById(`slotClear${idx}`);
+      if (slotImages[idx]) {
+        box.innerHTML = `<img src="${slotImages[idx]}" alt="Photo ${idx + 1}" />`;
+        clearBtn.style.display = "inline-flex";
+      } else {
+        box.textContent = idx === 0 ? "No photo" : "Optional";
+        clearBtn.style.display = "none";
+      }
+    }
+
+    function handleSlotUpload(idx, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSide = 500;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          slotImages[idx] = canvas.toDataURL("image/jpeg", 0.65);
+          updateSlotUI(idx);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSlotPhoto(idx) {
+      slotImages[idx] = "";
+      document.getElementById(`slotInput${idx}`).value = "";
+      updateSlotUI(idx);
     }
 
     async function verifyAndUnlock(pin) {
@@ -324,50 +428,6 @@
       verifyAndUnlock(adminPin);
     }
 
-    // Client-side image compression (< 45 KB so Google Sheets cell stays well under 50,000 chars)
-    document.getElementById("fPhotoInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxSide = 540;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSide) {
-            h = Math.round((h * maxSide) / w);
-            w = maxSide;
-          } else if (h > maxSide) {
-            w = Math.round((w * maxSide) / h);
-            h = maxSide;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          uploadedBase64 = canvas.toDataURL("image/jpeg", 0.68);
-
-          const prev = document.getElementById("photoPreviewImg");
-          prev.src = uploadedBase64;
-          prev.style.display = "block";
-          document.getElementById("photoStatusLabel").textContent = "Photo compressed & ready to upload!";
-          document.getElementById("clearPhotoBtn").style.display = "inline-flex";
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("clearPhotoBtn").addEventListener("click", () => {
-      uploadedBase64 = "";
-      document.getElementById("fPhotoInput").value = "";
-      document.getElementById("photoPreviewImg").style.display = "none";
-      document.getElementById("photoStatusLabel").textContent = "Photo removed.";
-      document.getElementById("clearPhotoBtn").style.display = "none";
-    });
-
     async function loadAdminSamples() {
       setStatus("Loading samples from Google Sheets...");
       try {
@@ -390,18 +450,21 @@
         list.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">No samples in Google Sheet yet. Click <strong>Import 6 Default Samples to Sheet</strong> above or add one using the form!</p>`;
         return;
       }
-      list.innerHTML = sheetSamples.map((s) => `
+      list.innerHTML = sheetSamples.map((s) => {
+        const imgs = Array.isArray(s.images) ? s.images : [s.image, s.image2, s.image3].filter(Boolean);
+        return `
         <div class="admin-item ${s.inStock ? "" : "hidden-item"}">
           <div class="admin-item-top">
             <div class="admin-thumb">
-              ${s.image ? `<img src="${s.image}" alt="${s.title}" />` : `<i class="${s.icon || "fa-solid fa-print"}"></i>`}
+              ${imgs[0] ? `<img src="${imgs[0]}" alt="${s.title}" />` : `<i class="${s.icon || "fa-solid fa-print"}"></i>`}
             </div>
             <div>
-              <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px;">
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px;">
                 <strong>${s.code}</strong>
                 <span class="pill ${s.inStock ? "pill-live" : "pill-hidden"}">
-                  ${s.inStock ? "IN STOCK (VISIBLE)" : "OUT OF STOCK (HIDDEN)"}
+                  ${s.inStock ? "IN STOCK" : "HIDDEN"}
                 </span>
+                <span class="pill pill-photos">${imgs.length} Photo${imgs.length === 1 ? "" : "s"}</span>
               </div>
               <div style="font-weight:700;font-size:0.9rem;">${s.title}</div>
               <div style="font-size:0.78rem;color:var(--muted);">${s.priceInfo} • ${s.turnaround}</div>
@@ -409,17 +472,18 @@
           </div>
           <div class="admin-actions">
             <button type="button" class="btn btn-outline btn-sm" onclick="editSample('${s.code}')">
-              <i class="fa-solid fa-pen"></i> Edit
+              <i class="fa-solid fa-pen"></i> Edit / Photos
             </button>
             <button type="button" class="btn btn-outline btn-sm" onclick="toggleSampleStock('${s.code}', ${!s.inStock})">
-              <i class="fa-solid ${s.inStock ? "fa-eye-slash" : "fa-eye"}"></i> ${s.inStock ? "Hide (Out of Stock)" : "Show (In Stock)"}
+              <i class="fa-solid ${s.inStock ? "fa-eye-slash" : "fa-eye"}"></i> ${s.inStock ? "Hide" : "Show"}
             </button>
             <button type="button" class="btn btn-danger btn-sm" onclick="deleteSample('${s.code}')">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function editSample(code) {
@@ -439,38 +503,34 @@
       document.getElementById("fIncludes").value = Array.isArray(s.includes) ? s.includes.join(" || ") : "";
       document.getElementById("fInStock").value = s.inStock ? "true" : "false";
 
-      uploadedBase64 = s.image || "";
-      const prev = document.getElementById("photoPreviewImg");
-      if (uploadedBase64) {
-        prev.src = uploadedBase64;
-        prev.style.display = "block";
-        document.getElementById("photoStatusLabel").textContent = "Existing photo loaded";
-        document.getElementById("clearPhotoBtn").style.display = "inline-flex";
-      } else {
-        prev.style.display = "none";
-        document.getElementById("photoStatusLabel").textContent = "No photo uploaded yet";
-        document.getElementById("clearPhotoBtn").style.display = "none";
-      }
+      slotImages = [s.image || "", s.image2 || "", s.image3 || ""];
+      [0, 1, 2].forEach((i) => {
+        document.getElementById(`slotInput${i}`).value = "";
+        updateSlotUI(i);
+      });
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
       document.getElementById("sampleForm").reset();
       document.getElementById("formHeading").textContent = "Add New Design Sample";
-      uploadedBase64 = "";
-      document.getElementById("photoPreviewImg").style.display = "none";
-      document.getElementById("clearPhotoBtn").style.display = "none";
-      document.getElementById("photoStatusLabel").textContent = "No photo selected (Default category icon will show)";
+      slotImages = ["", "", ""];
+      [0, 1, 2].forEach((i) => {
+        document.getElementById(`slotInput${i}`).value = "";
+        updateSlotUI(i);
+      });
     });
 
     document.getElementById("sampleForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("saveSampleBtn");
       btn.disabled = true;
-      setStatus("Saving sample to Google Sheet...");
+      setStatus("Saving sample & photos to Google Sheet...");
 
       const cat = document.getElementById("fCategory").value;
       const meta = CAT_META[cat] || CAT_META.wedding;
+      const compactImages = slotImages.filter(Boolean);
 
       const samplePayload = {
         code: document.getElementById("fCode").value.trim().toUpperCase(),
@@ -488,7 +548,8 @@
         priceInfo: document.getElementById("fPrice").value.trim(),
         includes: document.getElementById("fIncludes").value.split("||").map((x) => x.trim()).filter(Boolean),
         icon: meta.icon,
-        image: uploadedBase64,
+        image: compactImages[0] || "",
+        images: compactImages,
         inStock: document.getElementById("fInStock").value === "true"
       };
 
@@ -501,7 +562,7 @@
         if (data.ok) {
           document.getElementById("resetFormBtn").click();
           await loadAdminSamples();
-          setStatus(`Saved ${samplePayload.code} to Google Sheets!`);
+          setStatus(`Saved ${samplePayload.code} (${compactImages.length} photo(s)) to Google Sheets!`);
         } else {
           setStatus("Save failed: " + (data.error || "Unknown error"));
         }
