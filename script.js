@@ -339,17 +339,60 @@ let searchQuery = "";
 // ==========================================
 // 4. SYNC SAMPLES FROM GOOGLE SHEETS
 // ==========================================
+function applyShopSettings(st) {
+  if (!st || typeof st !== "object") return;
+  if (st.shopName) SHOP_CONFIG.shopName = st.shopName;
+  if (st.whatsappNumber) SHOP_CONFIG.whatsappNumber = String(st.whatsappNumber).replace(/\D/g, "");
+  if (st.phoneDisplay) SHOP_CONFIG.phoneDisplay = st.phoneDisplay;
+  if (st.address) SHOP_CONFIG.address = st.address;
+  if (st.mapsUrl) SHOP_CONFIG.mapsUrl = st.mapsUrl;
+
+  const shopNav = document.getElementById("shopNameNav");
+  const shopFooter = document.getElementById("shopNameFooter");
+  const waDisplay = document.getElementById("displayWaNumber");
+  const callDisplay = document.getElementById("displayCallNumber");
+  const addrDisplay = document.getElementById("displayAddress");
+  const hrsDisplay = document.getElementById("displayWorkingHours");
+  const directionsBtn = document.getElementById("shopDirectionsBtn");
+
+  if (shopNav) shopNav.textContent = SHOP_CONFIG.shopName;
+  if (shopFooter) shopFooter.textContent = SHOP_CONFIG.shopName;
+  if (waDisplay) waDisplay.textContent = SHOP_CONFIG.phoneDisplay;
+  if (callDisplay) callDisplay.textContent = SHOP_CONFIG.phoneDisplay;
+  if (addrDisplay) addrDisplay.textContent = SHOP_CONFIG.address;
+  if (hrsDisplay && st.workingHours) hrsDisplay.textContent = st.workingHours;
+  if (directionsBtn) directionsBtn.setAttribute("href", SHOP_CONFIG.mapsUrl);
+
+  document.querySelectorAll(".direct-call-btn").forEach((btn) => {
+    btn.setAttribute("href", `tel:${SHOP_CONFIG.whatsappNumber}`);
+  });
+
+  const banner = document.getElementById("shopNoticeBanner");
+  const bannerText = document.getElementById("shopNoticeText");
+  if (banner && bannerText) {
+    if (st.noticeActive && st.noticeText) {
+      bannerText.textContent = st.noticeText;
+      banner.style.display = "block";
+    } else {
+      banner.style.display = "none";
+    }
+  }
+}
+
 async function syncSamplesFromSheet() {
   if (!SHOP_CONFIG.scriptUrl || SHOP_CONFIG.scriptUrl.includes("PASTE_YOUR")) return;
   try {
     const res = await fetch(`${SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
     const data = await res.json();
-    if (data.ok && Array.isArray(data.samples) && data.samples.length > 0) {
-      DESIGN_SAMPLES = data.samples.filter((s) => s.inStock !== false);
-      renderSamples();
+    if (data.ok) {
+      if (data.settings) applyShopSettings(data.settings);
+      if (Array.isArray(data.samples) && data.samples.length > 0) {
+        DESIGN_SAMPLES = data.samples.filter((s) => s.inStock !== false);
+        renderSamples();
+      }
     }
   } catch (err) {
-    console.warn("Using default samples (Sheet offline or empty):", err);
+    console.warn("Using default samples & settings:", err);
   }
 }
 

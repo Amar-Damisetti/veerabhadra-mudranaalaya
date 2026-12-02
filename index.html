@@ -21,6 +21,12 @@
 </head>
 <body>
 
+    <!-- Live Shop Notice / Holiday Banner (Controlled from admin.html) -->
+  <div id="shopNoticeBanner" style="display:none; background:#18181b; color:#fff; text-align:center; padding:8px 14px; font-size:0.84rem; font-weight:600; border-bottom:2px solid #f97316;">
+    <i class="fa-solid fa-bullhorn" style="color:#f97316; margin-right:6px;"></i>
+    <span id="shopNoticeText"></span>
+  </div>
+
   <!-- Navigation -->
   <header class="navbar">
     <div class="container nav-content">
@@ -317,7 +323,7 @@
             <i class="fa-solid fa-clock"></i>
             <div>
               <strong data-i18n="infoHrs">Working Hours</strong>
-              <p>Mon – Sat: 9:30 AM – 8:30 PM</p>
+              <p id="displayWorkingHours">Mon – Sat: 9:30 AM – 8:30 PM</p>
             </div>
           </div>
         </div>

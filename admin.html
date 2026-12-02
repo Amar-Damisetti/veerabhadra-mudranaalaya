@@ -52,8 +52,34 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: #fff; color: var(--primary-dark); border-color: var(--primary-border); }
-    .btn-danger { background: #fef2e2; color: #dc2626; border-color: #fecaca; }
+    .btn-danger { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
     .btn-sm { padding: 7px 10px; font-size: 0.78rem; }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     /* PIN Lock Screen */
     .lock-overlay {
@@ -79,7 +105,7 @@
     /* Admin Layout */
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-top: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+      padding: 20px; margin-top: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);
     }
     .card h3 { font-size: 1.15rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -125,15 +151,8 @@
       color: var(--muted);
       font-size: 0.75rem;
     }
-    .slot-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .slot-file-input {
-      font-size: 0.74rem;
-      padding: 6px;
-    }
+    .slot-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-file-input { font-size: 0.74rem; padding: 6px; }
 
     .status-banner {
       background: #fff7ed; border: 1px solid var(--primary-border); color: var(--primary-dark);
@@ -172,7 +191,7 @@
     <div class="lock-card">
       <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
       <h2>VEERABHADRA Admin Lock</h2>
-      <p>Enter your 4-digit shop PIN to manage samples, photos, and stock visibility.</p>
+      <p>Enter your 4-digit shop PIN to manage samples, photos, and shop contact settings.</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" />
       <button type="button" class="btn btn-primary" style="width: 100%;" id="unlockBtn">
         <i class="fa-solid fa-unlock"></i> Unlock Dashboard
@@ -198,126 +217,195 @@
     <div class="status-banner">
       <span id="syncStatusText">Ready to sync with Google Sheets.</span>
       <button type="button" class="btn btn-outline btn-sm" id="seedDefaultsBtn">
-        <i class="fa-solid fa-cloud-arrow-up"></i> Import 6 Default Samples to Sheet
+        <i class="fa-solid fa-cloud-arrow-up"></i> Import 6 Default Samples
       </button>
     </div>
 
-    <!-- Add / Edit Sample Form -->
-    <section class="card">
-      <h3><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> <span id="formHeading">Add New Design Sample</span></h3>
-      <form id="sampleForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="fCode">Sample Code (Unique ID)*</label>
-            <input type="text" id="fCode" placeholder="e.g. WC-103" required />
-          </div>
+    <!-- Navigation Tabs -->
+    <div class="admin-tabs">
+      <button type="button" class="tab-btn active" id="tabCatalogBtn" onclick="switchAdminTab('catalog')">
+        <i class="fa-solid fa-images"></i> Catalog & Photos
+      </button>
+      <button type="button" class="tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">
+        <i class="fa-solid fa-sliders"></i> Shop Contact & Notice Banner
+      </button>
+    </div>
 
-          <div class="form-group">
-            <label for="fCategory">Category*</label>
-            <select id="fCategory" required>
-              <option value="wedding">Marriage Cards (వివాహ శుభలేఖలు)</option>
-              <option value="billbook">Bill Books (బిల్ బుక్స్)</option>
-              <option value="flex">Flex & Banners (ఫ్లెక్స్ & బ్యానర్లు)</option>
-              <option value="branding">Visiting Cards & Logos (విజిటింగ్ కార్డులు)</option>
-            </select>
-          </div>
+    <!-- TAB 1: CATALOG & PHOTOS -->
+    <div id="catalogTabPanel">
+      <section class="card">
+        <h3><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> <span id="formHeading">Add New Design Sample</span></h3>
+        <form id="sampleForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fCode">Sample Code (Unique ID)*</label>
+              <input type="text" id="fCode" placeholder="e.g. WC-103" required />
+            </div>
 
-          <div class="form-group">
-            <label for="fTitle">Design Title (English)*</label>
-            <input type="text" id="fTitle" placeholder="e.g. Velvet Gold Wedding Card" required />
-          </div>
+            <div class="form-group">
+              <label for="fCategory">Category*</label>
+              <select id="fCategory" required>
+                <option value="wedding">Marriage Cards (వివాహ శుభలేఖలు)</option>
+                <option value="billbook">Bill Books (బిల్ బుక్స్)</option>
+                <option value="flex">Flex & Banners (ఫ్లెక్స్ & బ్యానర్లు)</option>
+                <option value="branding">Visiting Cards & Logos (విజిటింగ్ కార్డులు)</option>
+              </select>
+            </div>
 
-          <div class="form-group">
-            <label for="fTitleTe">Design Title (Telugu - Optional)</label>
-            <input type="text" id="fTitleTe" placeholder="e.g. వెల్వెట్ గోల్డ్ వివాహ శుభలేఖ" />
-          </div>
+            <div class="form-group">
+              <label for="fTitle">Design Title (English)*</label>
+              <input type="text" id="fTitle" placeholder="e.g. Velvet Gold Wedding Card" required />
+            </div>
 
-          <div class="form-group">
-            <label for="fSize">Available Sizes*</label>
-            <input type="text" id="fSize" placeholder="e.g. 9 x 6 inches or 10x4 ft" required />
-          </div>
+            <div class="form-group">
+              <label for="fTitleTe">Design Title (Telugu - Optional)</label>
+              <input type="text" id="fTitleTe" placeholder="e.g. వెల్వెట్ గోల్డ్ వివాహ శుభలేఖ" />
+            </div>
 
-          <div class="form-group">
-            <label for="fMaterial">Paper / Material Quality*</label>
-            <input type="text" id="fMaterial" placeholder="e.g. 300 GSM Metallic Board / Star Flex" required />
-          </div>
+            <div class="form-group">
+              <label for="fSize">Available Sizes*</label>
+              <input type="text" id="fSize" placeholder="e.g. 9 x 6 inches or 10x4 ft" required />
+            </div>
 
-          <div class="form-group">
-            <label for="fTurnaround">Turnaround / Delivery Time*</label>
-            <input type="text" id="fTurnaround" placeholder="e.g. 2 Working Days / Same Day" required />
-          </div>
+            <div class="form-group">
+              <label for="fMaterial">Paper / Material Quality*</label>
+              <input type="text" id="fMaterial" placeholder="e.g. 300 GSM Metallic Board / Star Flex" required />
+            </div>
 
-          <div class="form-group">
-            <label for="fPrice">Starting Price / Order Info*</label>
-            <input type="text" id="fPrice" placeholder="e.g. ₹12/card (Min 100) or Custom Quote" required />
-          </div>
+            <div class="form-group">
+              <label for="fTurnaround">Turnaround / Delivery Time*</label>
+              <input type="text" id="fTurnaround" placeholder="e.g. 2 Working Days / Same Day" required />
+            </div>
 
-          <div class="form-group full">
-            <label for="fShortDesc">Short Description (English)*</label>
-            <input type="text" id="fShortDesc" placeholder="Brief 1-line summary shown on the product card" required />
-          </div>
+            <div class="form-group">
+              <label for="fPrice">Starting Price / Order Info*</label>
+              <input type="text" id="fPrice" placeholder="e.g. ₹12/card (Min 100) or Custom Quote" required />
+            </div>
 
-          <div class="form-group full">
-            <label for="fShortDescTe">Short Description (Telugu - Optional)</label>
-            <input type="text" id="fShortDescTe" placeholder="తెలుగులో చిన్న వివరణ (ఐచ్ఛికం)" />
-          </div>
+            <div class="form-group full">
+              <label for="fShortDesc">Short Description (English)*</label>
+              <input type="text" id="fShortDesc" placeholder="Brief 1-line summary shown on the product card" required />
+            </div>
 
-          <div class="form-group full">
-            <label for="fIncludes">What's Included (Separate points with || )</label>
-            <input type="text" id="fIncludes" placeholder="Matching envelope included || Free WhatsApp e-invite || 2 proof revisions" />
-          </div>
+            <div class="form-group full">
+              <label for="fShortDescTe">Short Description (Telugu - Optional)</label>
+              <input type="text" id="fShortDescTe" placeholder="తెలుగులో చిన్న వివరణ (ఐచ్ఛికం)" />
+            </div>
 
-          <!-- 3-Photo Upload Slots -->
-          <div class="form-group full">
-            <label>Upload Up to 3 Photos (Front / Cover, Inner Leaf / Back, Envelope / Close-up)</label>
-            <div class="multi-photo-grid">
-              <!-- Slot 1 -->
-              <div class="photo-slot">
-                <div class="photo-slot-title">Photo 1: Front / Cover</div>
-                <div class="slot-preview" id="slotPreview0">No photo</div>
-                <input type="file" accept="image/*" class="slot-file-input" id="slotInput0" onchange="handleSlotUpload(0, this)" />
-                <button type="button" class="btn btn-danger btn-sm" id="slotClear0" style="display:none;" onclick="clearSlotPhoto(0)">Remove</button>
+            <div class="form-group full">
+              <label for="fIncludes">What's Included (Separate points with || )</label>
+              <input type="text" id="fIncludes" placeholder="Matching envelope included || Free WhatsApp e-invite || 2 proof revisions" />
+            </div>
+
+            <div class="form-group full">
+              <label>Upload Up to 3 Photos (Front / Cover, Inner Leaf / Back, Envelope / Close-up)</label>
+              <div class="multi-photo-grid">
+                <div class="photo-slot">
+                  <div class="photo-slot-title">Photo 1: Front / Cover</div>
+                  <div class="slot-preview" id="slotPreview0">No photo</div>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput0" onchange="handleSlotUpload(0, this)" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear0" style="display:none;" onclick="clearSlotPhoto(0)">Remove</button>
+                </div>
+                <div class="photo-slot">
+                  <div class="photo-slot-title">Photo 2: Inner / Back</div>
+                  <div class="slot-preview" id="slotPreview1">Optional</div>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput1" onchange="handleSlotUpload(1, this)" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear1" style="display:none;" onclick="clearSlotPhoto(1)">Remove</button>
+                </div>
+                <div class="photo-slot">
+                  <div class="photo-slot-title">Photo 3: Envelope / Detail</div>
+                  <div class="slot-preview" id="slotPreview2">Optional</div>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput2" onchange="handleSlotUpload(2, this)" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear2" style="display:none;" onclick="clearSlotPhoto(2)">Remove</button>
+                </div>
               </div>
-              <!-- Slot 2 -->
-              <div class="photo-slot">
-                <div class="photo-slot-title">Photo 2: Inner / Back</div>
-                <div class="slot-preview" id="slotPreview1">Optional</div>
-                <input type="file" accept="image/*" class="slot-file-input" id="slotInput1" onchange="handleSlotUpload(1, this)" />
-                <button type="button" class="btn btn-danger btn-sm" id="slotClear1" style="display:none;" onclick="clearSlotPhoto(1)">Remove</button>
-              </div>
-              <!-- Slot 3 -->
-              <div class="photo-slot">
-                <div class="photo-slot-title">Photo 3: Envelope / Detail</div>
-                <div class="slot-preview" id="slotPreview2">Optional</div>
-                <input type="file" accept="image/*" class="slot-file-input" id="slotInput2" onchange="handleSlotUpload(2, this)" />
-                <button type="button" class="btn btn-danger btn-sm" id="slotClear2" style="display:none;" onclick="clearSlotPhoto(2)">Remove</button>
-              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fInStock">Visibility on Website</label>
+              <select id="fInStock">
+                <option value="true">In Stock (Visible to Customers)</option>
+                <option value="false">Out of Stock (Hidden from Website)</option>
+              </select>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="fInStock">Visibility on Website</label>
-            <select id="fInStock">
-              <option value="true">In Stock (Visible to Customers)</option>
-              <option value="false">Out of Stock (Hidden from Website)</option>
-            </select>
+          <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="saveSampleBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Sample to Google Sheet
+            </button>
+            <button type="button" class="btn btn-outline" id="resetFormBtn">Clear / Cancel Edit</button>
           </div>
-        </div>
+        </form>
+      </section>
 
-        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-          <button type="submit" class="btn btn-primary" id="saveSampleBtn">
-            <i class="fa-solid fa-floppy-disk"></i> Save Sample to Google Sheet
-          </button>
-          <button type="button" class="btn btn-outline" id="resetFormBtn">Clear / Cancel Edit</button>
-        </div>
-      </form>
-    </section>
+      <section class="card">
+        <h3><i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> Manage Catalog Samples (<span id="sampleCount">0</span>)</h3>
+        <div class="sample-list" id="adminSamplesList"></div>
+      </section>
+    </div>
 
-    <!-- Manage Existing Samples -->
-    <section class="card">
-      <h3><i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> Manage Catalog Samples (<span id="sampleCount">0</span>)</h3>
-      <div class="sample-list" id="adminSamplesList"></div>
-    </section>
+    <!-- TAB 2: SHOP CONTACT & NOTICE SETTINGS -->
+    <div id="settingsTabPanel" style="display: none;">
+      <section class="card">
+        <h3><i class="fa-solid fa-store" style="color: var(--primary);"></i> Live Shop Contact & Notice Banner Settings</h3>
+        <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 14px;">
+          Update the shop's WhatsApp number, Kakinada street address, Google Maps link, working hours, or top notice banner below. Changes apply immediately on the live website without touching VS Code.
+        </p>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="stShopName">Shop Name*</label>
+              <input type="text" id="stShopName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stWhatsapp">WhatsApp Number (91 + 10 digits, no spaces)*</label>
+              <input type="text" id="stWhatsapp" placeholder="e.g. 919848012345" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stPhoneDisplay">Phone Number Display Format*</label>
+              <input type="text" id="stPhoneDisplay" placeholder="e.g. +91 98480 12345" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stHours">Working Hours*</label>
+              <input type="text" id="stHours" placeholder="e.g. Mon – Sat: 9:30 AM – 8:30 PM" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="stAddress">Full Shop Address (Kakinada)*</label>
+              <input type="text" id="stAddress" placeholder="e.g. Near Temple Street, Main Road, Kakinada, AP 533001" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="stMapsUrl">Google Maps Share / Direction Link*</label>
+              <input type="url" id="stMapsUrl" placeholder="https://maps.app.goo.gl/..." required />
+            </div>
+
+            <div class="form-group full">
+              <label for="stNoticeText">Top Holiday / Offer Notice Banner (Optional)</label>
+              <input type="text" id="stNoticeText" placeholder="e.g. Festival Offer: Free Digital E-Invite with every Marriage Card order!" />
+            </div>
+
+            <div class="form-group">
+              <label for="stNoticeActive">Show Notice Banner on Website?</label>
+              <select id="stNoticeActive">
+                <option value="false">Hidden (Off)</option>
+                <option value="true">Visible at Top of Website (On)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" id="saveSettingsBtn">
+              <i class="fa-solid fa-check-circle"></i> Save Shop Settings to Google Sheet
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
 
   <script src="script.js"></script>
@@ -332,6 +420,13 @@
     let adminPin = sessionStorage.getItem("vm_admin_pin") || "";
     let slotImages = ["", "", ""];
     let sheetSamples = [];
+
+    function switchAdminTab(tab) {
+      document.getElementById("catalogTabPanel").style.display = tab === "catalog" ? "block" : "none";
+      document.getElementById("settingsTabPanel").style.display = tab === "settings" ? "block" : "none";
+      document.getElementById("tabCatalogBtn").classList.toggle("active", tab === "catalog");
+      document.getElementById("tabSettingsBtn").classList.toggle("active", tab === "settings");
+    }
 
     function setStatus(msg) {
       document.getElementById("syncStatusText").textContent = msg;
@@ -400,7 +495,7 @@
           sessionStorage.setItem("vm_admin_pin", pin);
           document.getElementById("lockOverlay").style.display = "none";
           errEl.textContent = "";
-          loadAdminSamples();
+          loadAdminData();
         } else {
           errEl.textContent = "Incorrect PIN. Check ADMIN_PIN in Code.gs.";
         }
@@ -428,26 +523,73 @@
       verifyAndUnlock(adminPin);
     }
 
-    async function loadAdminSamples() {
-      setStatus("Loading samples from Google Sheets...");
+    function populateSettingsForm(st) {
+      const cfg = { ...SHOP_CONFIG, ...(st || {}) };
+      document.getElementById("stShopName").value = cfg.shopName || "VEERABHADRA MUDRANAALAYA";
+      document.getElementById("stWhatsapp").value = cfg.whatsappNumber || "";
+      document.getElementById("stPhoneDisplay").value = cfg.phoneDisplay || "";
+      document.getElementById("stHours").value = cfg.workingHours || "Mon – Sat: 9:30 AM – 8:30 PM";
+      document.getElementById("stAddress").value = cfg.address || "";
+      document.getElementById("stMapsUrl").value = cfg.mapsUrl || "";
+      document.getElementById("stNoticeText").value = cfg.noticeText || "";
+      document.getElementById("stNoticeActive").value = cfg.noticeActive ? "true" : "false";
+    }
+
+    async function loadAdminData() {
+      setStatus("Loading samples & shop settings from Google Sheets...");
       try {
         const res = await fetch(`${SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
         const data = await res.json();
         if (data.ok) {
-          sheetSamples = data.samples;
+          sheetSamples = data.samples || [];
           renderAdminList();
-          setStatus(`Connected • ${sheetSamples.length} sample(s) synced with Google Sheets.`);
+          populateSettingsForm(data.settings);
+          setStatus(`Connected • ${sheetSamples.length} sample(s) & shop settings synced.`);
         }
       } catch (err) {
         setStatus("Error loading Google Sheet data.");
       }
     }
 
+    document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveSettingsBtn");
+      btn.disabled = true;
+      setStatus("Saving shop settings to Google Sheet...");
+
+      const settingsPayload = {
+        shopName: document.getElementById("stShopName").value.trim(),
+        whatsappNumber: document.getElementById("stWhatsapp").value.replace(/\D/g, ""),
+        phoneDisplay: document.getElementById("stPhoneDisplay").value.trim(),
+        workingHours: document.getElementById("stHours").value.trim(),
+        address: document.getElementById("stAddress").value.trim(),
+        mapsUrl: document.getElementById("stMapsUrl").value.trim(),
+        noticeText: document.getElementById("stNoticeText").value.trim(),
+        noticeActive: document.getElementById("stNoticeActive").value === "true"
+      };
+
+      try {
+        const res = await fetch(SHOP_CONFIG.scriptUrl, {
+          method: "POST",
+          body: JSON.stringify({ action: "saveSettings", pin: adminPin, settings: settingsPayload })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          setStatus("Shop contact details & banner saved to Google Sheets!");
+        } else {
+          setStatus("Failed to save settings: " + (data.error || "Unknown error"));
+        }
+      } catch (err) {
+        setStatus("Network error while saving shop settings.");
+      }
+      btn.disabled = false;
+    });
+
     function renderAdminList() {
       const list = document.getElementById("adminSamplesList");
       document.getElementById("sampleCount").textContent = sheetSamples.length;
       if (sheetSamples.length === 0) {
-        list.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">No samples in Google Sheet yet. Click <strong>Import 6 Default Samples to Sheet</strong> above or add one using the form!</p>`;
+        list.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">No samples in Google Sheet yet. Click <strong>Import 6 Default Samples</strong> above or add one using the form!</p>`;
         return;
       }
       list.innerHTML = sheetSamples.map((s) => {
@@ -561,7 +703,7 @@
         const data = await res.json();
         if (data.ok) {
           document.getElementById("resetFormBtn").click();
-          await loadAdminSamples();
+          await loadAdminData();
           setStatus(`Saved ${samplePayload.code} (${compactImages.length} photo(s)) to Google Sheets!`);
         } else {
           setStatus("Save failed: " + (data.error || "Unknown error"));
@@ -578,7 +720,7 @@
         method: "POST",
         body: JSON.stringify({ action: "toggleStock", pin: adminPin, code: code, inStock: newState })
       });
-      await loadAdminSamples();
+      await loadAdminData();
     }
 
     async function deleteSample(code) {
@@ -588,7 +730,7 @@
         method: "POST",
         body: JSON.stringify({ action: "deleteSample", pin: adminPin, code: code })
       });
-      await loadAdminSamples();
+      await loadAdminData();
     }
 
     document.getElementById("seedDefaultsBtn").addEventListener("click", async () => {
@@ -600,7 +742,7 @@
           body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: { ...item, inStock: true } })
         });
       }
-      await loadAdminSamples();
+      await loadAdminData();
     });
   </script>
 </body>
