@@ -193,7 +193,7 @@
       <h2>VEERABHADRA Admin Lock</h2>
       <p>Enter your 4-digit shop PIN to manage samples, photos, and shop contact settings.</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" />
-      <button type="button" class="btn btn-primary" style="width: 100%;" id="unlockBtn">
+      <button type="button" class="btn btn-primary" style="width: 100%;" id="unlockBtn" onclick="verifyAndUnlock(document.getElementById('pinInput').value.trim())">
         <i class="fa-solid fa-unlock"></i> Unlock Dashboard
       </button>
       <div class="error-msg" id="pinError"></div>
@@ -417,6 +417,15 @@
 
   <script src="script.js"></script>
   <script>
+    // Fallback config in case script.js is cached or delayed
+const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
+  shopName: "VEERABHADRA MUDRANAALAYA",
+  whatsappNumber: "918332929932",
+  phoneDisplay: "+91 83329 29932",
+  address: "Majestic Street, Kakinada, Andhra Pradesh",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
+  scriptUrl: "https://script.google.com/macros/s/AKfycby4KCGp4FbJa0-CWeGgd1PTOMz85_LaGDsAbEMAwuBe4qjAejy6jTDhekL-PGnwqYVH/exec"
+};
     const CAT_META = {
       wedding: { en: "Marriage Card", te: "వివాహ శుభలేఖ", icon: "fa-solid fa-envelope-open-text" },
       billbook: { en: "Bill Book", te: "బిల్ బుక్", icon: "fa-solid fa-file-invoice-dollar" },
@@ -492,12 +501,12 @@
     async function verifyAndUnlock(pin) {
       const errEl = document.getElementById("pinError");
       errEl.textContent = "Verifying PIN with Google Sheet...";
-      if (!SHOP_CONFIG.scriptUrl || SHOP_CONFIG.scriptUrl.includes("PASTE_YOUR")) {
-        errEl.textContent = "Paste your Google Apps Script Web App URL into SHOP_CONFIG.scriptUrl in script.js first.";
+      if (!ACTIVE_SHOP_CONFIG.scriptUrl || ACTIVE_SHOP_CONFIG.scriptUrl.includes("PASTE_YOUR")) {
+        errEl.textContent = "Paste your Google Apps Script Web App URL into ACTIVE_ACTIVE_ACTIVE_SHOP_CONFIG.scriptUrl in script.js first.";
         return;
       }
       try {
-        const res = await fetch(`${SHOP_CONFIG.scriptUrl}?action=verifyPin&pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(`${ACTIVE_SHOP_CONFIG.scriptUrl}?action=verifyPin&pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
         if (data.ok && data.valid) {
           adminPin = pin;
@@ -547,7 +556,7 @@
     async function loadAdminData() {
       setStatus("Loading samples & shop settings from Google Sheets...");
       try {
-        const res = await fetch(`${SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
+        const res = await fetch(`${ACTIVE_SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
         const data = await res.json();
         if (data.ok) {
           sheetSamples = data.samples || [];
@@ -578,7 +587,7 @@
       };
 
       try {
-        const res = await fetch(SHOP_CONFIG.scriptUrl, {
+        const res = await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
           method: "POST",
           body: JSON.stringify({ action: "saveSettings", pin: adminPin, settings: settingsPayload })
         });
@@ -706,7 +715,7 @@
       };
 
       try {
-        const res = await fetch(SHOP_CONFIG.scriptUrl, {
+        const res = await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
           method: "POST",
           body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: samplePayload })
         });
@@ -726,7 +735,7 @@
 
     async function toggleSampleStock(code, newState) {
       setStatus(`Updating stock visibility for ${code}...`);
-      await fetch(SHOP_CONFIG.scriptUrl, {
+      await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
         method: "POST",
         body: JSON.stringify({ action: "toggleStock", pin: adminPin, code: code, inStock: newState })
       });
@@ -736,7 +745,7 @@
     async function deleteSample(code) {
       if (!confirm(`Delete sample ${code} permanently from Google Sheets?`)) return;
       setStatus(`Deleting ${code}...`);
-      await fetch(SHOP_CONFIG.scriptUrl, {
+      await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
         method: "POST",
         body: JSON.stringify({ action: "deleteSample", pin: adminPin, code: code })
       });
@@ -747,7 +756,7 @@
       if (!confirm("Import the 6 built-in sample cards into your Google Sheet so you can edit or add photos to them?")) return;
       for (const item of DEFAULT_SAMPLES) {
         setStatus(`Importing ${item.code}...`);
-        await fetch(SHOP_CONFIG.scriptUrl, {
+        await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
           method: "POST",
           body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: { ...item, inStock: true } })
         });
