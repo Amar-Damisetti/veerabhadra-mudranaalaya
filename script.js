@@ -3,7 +3,7 @@
 // ==========================================
 const SHOP_CONFIG = {
   shopName: "VEERABHADRA MUDRANAALAYA",
-  whatsappNumber: "918332929932", // Replace with real 91 + 10-digit WhatsApp number
+  whatsappNumber: "918332929932",
   phoneDisplay: "+91 8332929932",
   address: "Majestic street, Kakinada, Andhra Pradesh",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
@@ -55,11 +55,13 @@ const I18N = {
     wrkHeading: "Browse Design Samples & Specifications",
     wrkDesc: "Search by card code or keyword, or tap any sample below to inspect full dimensions and material details.",
     searchPlaceholder: "Search by code (WC-101) or keyword (GST, 10x4, Hindu, Card)...",
-    fltAll: "All Works",
+    fltAll: "All Folders",
     fltWed: "Marriage Cards",
     fltBill: "Bill Books",
     fltFlex: "Flex & Banners",
     fltBrand: "Visiting Cards & Logos",
+    fltLabels: "Labels & Packaging",
+    fltLogos: "Logos & Posters",
     viewDetailsBtn: "View Full Details",
     noResults: "No matching designs found. Try another keyword or tap Chat on WhatsApp for custom work!",
     calcBadge: "Instant Flex & Banner Tool",
@@ -86,7 +88,7 @@ const I18N = {
     infoCall: "Direct Phone Call",
     infoLoc: "Shop Location",
     infoHrs: "Working Hours",
-    btnDirections: "Get Shop Directions",
+    btnDirections: "Open Shop Directions in Google Maps",
     refTitle: "Have a Sample Card or Rough Sketch?",
     refDesc: "Take a photo of your existing bill book, wedding card sample, or handwritten text and send it directly to us on WhatsApp.",
     refBtn: "Send Reference Photo on WhatsApp",
@@ -99,13 +101,9 @@ const I18N = {
     statWed: "Weddings & Events Printed",
     statBiz: "Business Bill Books & Flex",
     statFast: "Urgent Flex & Card Delivery",
-    btnDirections: "Open Shop Directions in Google Maps",
     viewDesigns: "View Designs",
     enquireShort: "WhatsApp",
-    fltAll: "All Folders",
-    fltLabels: "Labels & Packaging",
-    fltLogos: "Logos & Posters",
-    showAllFolders: "Show All Folders",
+    showAllFolders: "Show All Folders"
   },
   te: {
     navServices: "సేవలు",
@@ -146,11 +144,13 @@ const I18N = {
     wrkHeading: "డిజైన్ నమూనాలు & పూర్తి వివరాలు",
     wrkDesc: "కార్డ్ కోడ్ లేదా పేరుతో వెతకండి, లేదా పూర్తి కొలతలు మరియు పేపర్ వివరాల కోసం కార్డ్‌పై క్లిక్ చేయండి.",
     searchPlaceholder: "కోడ్ (WC-101) లేదా పేరు (GST, 10x4, Hindu) తో వెతకండి...",
-    fltAll: "అన్ని డిజైన్లు",
+    fltAll: "అన్ని ఫోల్డర్లు",
     fltWed: "పెళ్లి కార్డులు",
     fltBill: "బిల్ బుక్స్",
     fltFlex: "ఫ్లెక్స్ & బ్యానర్లు",
     fltBrand: "విజిటింగ్ కార్డులు",
+    fltLabels: "లేబుల్స్ & ప్యాకేజింగ్",
+    fltLogos: "లోగోలు & పోస్టర్లు",
     viewDetailsBtn: "పూర్తి వివరాలు చూడండి",
     noResults: "మీరు వెతికిన డిజైన్ కనబడలేదు. ఇతర పదాలతో వెతకండి లేదా WhatsApp లో అడగండి!",
     calcBadge: "ఫ్లెక్స్ కొలతల టూల్",
@@ -177,7 +177,7 @@ const I18N = {
     infoCall: "నేరుగా ఫోన్ కాల్",
     infoLoc: "షాప్ చిరునామా",
     infoHrs: "పని వేళలు",
-    btnDirections: "షాప్ లొకేషన్ (Google Maps)",
+    btnDirections: "గూగుల్ మ్యాప్స్‌లో షాప్ రూట్ చూడండి",
     refTitle: "మీ దగ్గర నమూనా కార్డ్ లేదా చిత్తు కాగితం ఉందా?",
     refDesc: "మీ పాత బిల్ బుక్, పెళ్లి కార్డ్ నమూనా లేదా చేతితో రాసిన వివరాలను ఫోటో తీసి నేరుగా మా WhatsApp కు పంపండి.",
     refBtn: "WhatsApp లో రిఫరెన్స్ ఫోటో పంపండి",
@@ -190,13 +190,9 @@ const I18N = {
     statWed: "వివాహ & వేడుక కార్డులు ప్రింట్ చేయబడ్డాయి",
     statBiz: "వ్యాపార బిల్ బుక్స్ & ఫ్లెక్స్‌లు",
     statFast: "అర్జంట్ ఫ్లెక్స్ & కార్డ్ డెలివరీ",
-    btnDirections: "గూగుల్ మ్యాప్స్‌లో షాప్ రూట్ చూడండి",
     viewDesigns: "డిజైన్లు చూడండి",
     enquireShort: "వాట్సాప్",
-    fltAll: "అన్ని ఫోల్డర్లు",
-    fltLabels: "లేబుల్స్ & ప్యాకేజింగ్",
-    fltLogos: "లోగోలు & పోస్టర్లు",
-    showAllFolders: "అన్ని ఫోల్డర్లు చూపించు",
+    showAllFolders: "అన్ని ఫోల్డర్లు చూపించు"
   }
 };
 
@@ -451,7 +447,7 @@ function applyLanguage(lang) {
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   const shopNav = document.getElementById("shopNameNav");
-  if (!shopNav) return; // Prevents storefront scripts from running on admin.html
+  if (!shopNav) return;
 
   const shopFooter = document.getElementById("shopNameFooter");
   const waDisplay = document.getElementById("displayWaNumber");
@@ -545,12 +541,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
+  document.querySelectorAll("#filterBar .filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.getAttribute("data-filter");
-      renderSamples();
+      const cat = btn.getAttribute("data-filter") || "all";
+      openCategoryFolder(cat, false);
     });
   });
 
@@ -602,14 +596,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modal = document.getElementById("sampleModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
-  if (closeModalBtn) closeModalBtn.addEventListener("click", closeSampleDetails);
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeSampleModal();
+    });
+  }
   if (modal) {
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeSampleDetails();
+      if (e.target === modal) closeSampleModal();
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeSampleDetails();
+    if (e.key === "Escape") closeSampleModal();
   });
 
   const modalWaBtn = document.getElementById("modalWaBtn");
@@ -642,10 +641,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function openCategoryFolder(categoryKey, shouldScroll = true) {
-  currentFilter = categoryKey || "all";
+  activeCategory = categoryKey || "all";
 
   document.querySelectorAll("#filterBar .filter-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.getAttribute("data-filter") === currentFilter);
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === activeCategory);
   });
 
   renderSamples();
@@ -692,10 +691,10 @@ function renderSamples() {
   const folderBar = document.getElementById("activeFolderBar");
   const folderTitleEl = document.getElementById("activeFolderTitle");
   const folderCountEl = document.getElementById("activeFolderCount");
-  const activeTabBtn = document.querySelector(`#filterBar .filter-btn[data-filter="${currentFilter}"]`);
+  const activeTabBtn = document.querySelector(`#filterBar .filter-btn[data-filter="${activeCategory}"]`);
 
   if (folderBar && folderTitleEl && folderCountEl) {
-    if (currentFilter !== "all" && activeTabBtn) {
+    if (activeCategory !== "all" && activeTabBtn) {
       folderBar.style.display = "flex";
       folderTitleEl.textContent = activeTabBtn.textContent;
       folderCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "design" : "designs"}`;
@@ -812,13 +811,17 @@ function openSampleDetails(code) {
   }
 }
 
-function closeSampleDetails() {
+function closeSampleModal() {
   const modal = document.getElementById("sampleModal");
   if (modal) {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
   }
+  document.body.style.overflow = "";
+}
+
+function closeSampleDetails() {
+  closeSampleModal();
 }
 
 // ==========================================
@@ -869,34 +872,3 @@ if ("serviceWorker" in navigator) {
     window.location.reload();
   });
 }
-
-function closeSampleModal() {
-  const modal = document.getElementById("sampleModal");
-  if (modal) {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-  document.body.style.overflow = "";
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const closeBtn = document.getElementById("closeModalBtn");
-  const backdrop = document.getElementById("sampleModal");
-
-  if (closeBtn) {
-    closeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      closeSampleModal();
-    });
-  }
-
-  if (backdrop) {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeSampleModal();
-    });
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeSampleModal();
-});
