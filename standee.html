@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter QR Standee | VEERABHADRA MUDRANAALAYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+      background: #f4f4f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      color: #18181b;
+    }
+    .print-controls {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-print {
+      background: #f97316;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .standee-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      border: 6px solid #f97316;
+      border-radius: 18px;
+      padding: 18mm 16mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+    .header-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-box img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+    .shop-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #18181b;
+      letter-spacing: 0.5px;
+    }
+    .shop-subtitle {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #ea580c;
+    }
+    .scan-prompt {
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 16px 22px;
+      width: 100%;
+    }
+    .scan-prompt h2 {
+      font-size: 18pt;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .scan-prompt p {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #c2410c;
+    }
+    .qr-frame {
+      background: #ffffff;
+      border: 4px solid #18181b;
+      border-radius: 22px;
+      padding: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #qrcode img, #qrcode canvas {
+      display: block;
+      width: 240px !important;
+      height: 240px !important;
+    }
+    .qr-url {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #52525b;
+    }
+    .services-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .services-pills span {
+      background: #f97316;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 10.5pt;
+      font-weight: 700;
+    }
+    .footer-box {
+      border-top: 2px dashed #fed7aa;
+      padding-top: 12px;
+      width: 100%;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #3f3f46;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-controls { display: none; }
+      .standee-sheet { box-shadow: none; border-radius: 0; width: 100%; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-controls">
+    <button type="button" class="btn-print" onclick="window.print()">Print Standee / Save as PDF</button>
+  </div>
+
+  <div class="standee-sheet">
+    <div class="header-box">
+      <img src="vmicon.png" alt="VM Logo" />
+      <div class="shop-title">VEERABHADRA MUDRANAALAYA</div>
+      <div class="shop-subtitle">Complete Graphic &amp; Printing Solutions • Kakinada</div>
+    </div>
+
+    <div class="scan-prompt">
+      <h2>Scan to Browse Designs on Your Phone</h2>
+      <p>మీ ఫోన్‌లో కార్డులు &amp; డిజైన్ నమూనాలు చూడటానికి స్కాన్ చేయండి</p>
+    </div>
+
+    <div class="qr-frame">
+      <div id="qrcode"></div>
+      <div class="qr-url">veerabhadra-mudranaalaya.vercel.app</div>
+    </div>
+
+    <div class="services-pills">
+      <span>Marriage Cards</span>
+      <span>GST Bill Books</span>
+      <span>Flex &amp; Banners</span>
+      <span>Visiting Cards</span>
+      <span>Labels &amp; Logos</span>
+    </div>
+
+    <div class="footer-box">
+      WhatsApp &amp; Call: +91 83329 29932 &bull; Majestic Street, Kakinada
+    </div>
+  </div>
+
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "https://veerabhadra-mudranaalaya.vercel.app/",
+      width: 240,
+      height: 240,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
