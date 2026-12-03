@@ -99,7 +99,13 @@ const I18N = {
     statWed: "Weddings & Events Printed",
     statBiz: "Business Bill Books & Flex",
     statFast: "Urgent Flex & Card Delivery",
-    btnDirections: "Open Shop Directions in Google Maps"
+    btnDirections: "Open Shop Directions in Google Maps",
+    viewDesigns: "View Designs",
+    enquireShort: "WhatsApp",
+    fltAll: "All Folders",
+    fltLabels: "Labels & Packaging",
+    fltLogos: "Logos & Posters",
+    showAllFolders: "Show All Folders",
   },
   te: {
     navServices: "సేవలు",
@@ -185,6 +191,12 @@ const I18N = {
     statBiz: "వ్యాపార బిల్ బుక్స్ & ఫ్లెక్స్‌లు",
     statFast: "అర్జంట్ ఫ్లెక్స్ & కార్డ్ డెలివరీ",
     btnDirections: "గూగుల్ మ్యాప్స్‌లో షాప్ రూట్ చూడండి",
+    viewDesigns: "డిజైన్లు చూడండి",
+    enquireShort: "వాట్సాప్",
+    fltAll: "అన్ని ఫోల్డర్లు",
+    fltLabels: "లేబుల్స్ & ప్యాకేజింగ్",
+    fltLogos: "లోగోలు & పోస్టర్లు",
+    showAllFolders: "అన్ని ఫోల్డర్లు చూపించు",
   }
 };
 
@@ -629,6 +641,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+function openCategoryFolder(categoryKey, shouldScroll = true) {
+  currentFilter = categoryKey || "all";
+
+  document.querySelectorAll("#filterBar .filter-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-filter") === currentFilter);
+  });
+
+  renderSamples();
+
+  if (shouldScroll) {
+    const samplesSection = document.getElementById("samples");
+    if (samplesSection) {
+      samplesSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
 // ==========================================
 // 8. RENDER SAMPLES (WITH CATEGORY + LIVE SEARCH)
 // ==========================================
@@ -659,6 +688,21 @@ function renderSamples() {
 
     return searchableText.includes(searchQuery);
   });
+
+  const folderBar = document.getElementById("activeFolderBar");
+  const folderTitleEl = document.getElementById("activeFolderTitle");
+  const folderCountEl = document.getElementById("activeFolderCount");
+  const activeTabBtn = document.querySelector(`#filterBar .filter-btn[data-filter="${currentFilter}"]`);
+
+  if (folderBar && folderTitleEl && folderCountEl) {
+    if (currentFilter !== "all" && activeTabBtn) {
+      folderBar.style.display = "flex";
+      folderTitleEl.textContent = activeTabBtn.textContent;
+      folderCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "design" : "designs"}`;
+    } else {
+      folderBar.style.display = "none";
+    }
+  }
 
   if (filtered.length === 0) {
     grid.innerHTML = `<div class="no-results-box">${dict.noResults}</div>`;

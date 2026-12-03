@@ -140,61 +140,90 @@
       </div>
 
       <div class="services-grid">
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('wedding')">
           <div class="service-icon"><i class="fa-solid fa-heart"></i></div>
           <h3 data-i18n="s1Title">Marriage & Invitation Cards</h3>
           <p data-i18n="s1Desc">Custom Hindu, Muslim, Christian & modern wedding cards, engagement invites, and housewarming cards.</p>
-          <button class="service-wa-trigger" data-service="Marriage / Invitation Card Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Marriage / Invitation Card Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('billbook')">
           <div class="service-icon"><i class="fa-solid fa-book-open"></i></div>
           <h3 data-i18n="s2Title">Bill Books & Receipt Pads</h3>
           <p data-i18n="s2Desc">GST invoices, cash memos, delivery challans, letterheads, and multi-copy carbonless bill book layouts.</p>
-          <button class="service-wa-trigger" data-service="Bill Book / Invoice Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Bill Book / Invoice Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('flex')">
           <div class="service-icon"><i class="fa-solid fa-panorama"></i></div>
           <h3 data-i18n="s3Title">Flex, Banners & Hoardings</h3>
           <p data-i18n="s3Desc">Shop name boards, political & event banners, birthday flex designs, vinyl stickers, and backdrop prints.</p>
-          <button class="service-wa-trigger" data-service="Flex / Banner Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Flex / Banner Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('branding')">
           <div class="service-icon"><i class="fa-solid fa-id-card"></i></div>
           <h3 data-i18n="s4Title">Visiting Cards & Brochures</h3>
           <p data-i18n="s4Desc">Single/double-sided business cards, pamphlets, flyers, restaurant menus, and tri-fold brochures.</p>
-          <button class="service-wa-trigger" data-service="Visiting Card / Brochure Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Visiting Card / Brochure Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('labels')">
           <div class="service-icon"><i class="fa-solid fa-tags"></i></div>
           <h3 data-i18n="s5Title">Product Labels & Packaging</h3>
           <p data-i18n="s5Desc">Custom sticker labels, box packaging designs, pouch graphics, and barcode-ready layouts for local brands.</p>
-          <button class="service-wa-trigger" data-service="Product Label / Packaging Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Product Label / Packaging Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card folder-card" onclick="openCategoryFolder('logos')">
           <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
           <h3 data-i18n="s6Title">Logos & Social Media Posts</h3>
           <p data-i18n="s6Desc">Brand identity logos, festival greeting posters, WhatsApp status ads, and promotional flyers.</p>
-          <button class="service-wa-trigger" data-service="Logo / Social Media Poster Design">
-            <span data-i18n="enquireWa">Enquire on WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="folder-card-actions">
+            <span class="folder-open-link">
+              <span data-i18n="viewDesigns">View Designs</span> <i class="fa-solid fa-arrow-right"></i>
+            </span>
+            <button type="button" class="service-wa-trigger" data-service="Logo / Social Media Poster Design" onclick="event.stopPropagation()">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="enquireShort">WhatsApp</span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- Portfolio / Sample Works -->
@@ -220,13 +249,27 @@
         </button>
       </div>
 
-      <!-- Filter Tabs -->
+      <!-- Main Folder Filter Tabs -->
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all" data-i18n="fltAll">All Works</button>
+        <button class="filter-btn active" data-filter="all" data-i18n="fltAll">All Folders</button>
         <button class="filter-btn" data-filter="wedding" data-i18n="fltWed">Marriage Cards</button>
         <button class="filter-btn" data-filter="billbook" data-i18n="fltBill">Bill Books</button>
         <button class="filter-btn" data-filter="flex" data-i18n="fltFlex">Flex & Banners</button>
-        <button class="filter-btn" data-filter="branding" data-i18n="fltBrand">Visiting Cards & Logos</button>
+        <button class="filter-btn" data-filter="branding" data-i18n="fltBrand">Visiting Cards</button>
+        <button class="filter-btn" data-filter="labels" data-i18n="fltLabels">Labels & Packaging</button>
+        <button class="filter-btn" data-filter="logos" data-i18n="fltLogos">Logos & Posters</button>
+      </div>
+
+      <!-- Active Folder Breadcrumb Bar -->
+      <div class="active-folder-bar" id="activeFolderBar" style="display: none;">
+        <div>
+          <i class="fa-solid fa-folder-open" style="color: var(--primary);"></i>
+          <strong id="activeFolderTitle">Marriage Cards</strong>
+          <span id="activeFolderCount" class="folder-count-pill">0 designs</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openCategoryFolder('all', false)">
+          <i class="fa-solid fa-grid-2"></i> <span data-i18n="showAllFolders">Show All Folders</span>
+        </button>
       </div>
 
       <!-- Samples Grid -->
@@ -370,7 +413,7 @@
             <span data-i18n="btnDirections">Open Shop Directions in Google Maps</span>
           </a>
         </div>
-        
+
       <!-- Customer Reference Photo Prompt Box -->
         <div class="ref-photo-box">
           <div class="ref-photo-icon"><i class="fa-solid fa-camera"></i></div>

@@ -249,6 +249,8 @@
                 <option value="billbook">Bill Books (బిల్ బుక్స్)</option>
                 <option value="flex">Flex & Banners (ఫ్లెక్స్ & బ్యానర్లు)</option>
                 <option value="branding">Visiting Cards & Logos (విజిటింగ్ కార్డులు)</option>
+                <option value="labels">Product Labels & Packaging (లేబుల్స్ & ప్యాకేజింగ్)</option>
+                <option value="logos">Logos & Social Media Posts (లోగోలు & పోస్టర్లు)</option>
               </select>
             </div>
 
@@ -290,6 +292,11 @@
             <div class="form-group full">
               <label for="fShortDescTe">Short Description (Telugu - Optional)</label>
               <input type="text" id="fShortDescTe" placeholder="తెలుగులో చిన్న వివరణ (ఐచ్ఛికం)" />
+            </div>
+
+            <div class="form-group full">
+              <label for="fFullDesc">Full Design Matter / Details (Shown Inside Popup)</label>
+              <textarea id="fFullDesc" rows="3" placeholder="Write complete details about this flex design, paper thickness, lamination, custom text options, etc."></textarea>
             </div>
 
             <div class="form-group full">
@@ -415,6 +422,8 @@
       billbook: { en: "Bill Book", te: "బిల్ బుక్", icon: "fa-solid fa-file-invoice-dollar" },
       flex: { en: "Flex & Banner", te: "ఫ్లెక్స్ & బ్యానర్", icon: "fa-solid fa-panorama" },
       branding: { en: "Visiting Card & Logo", te: "విజిటింగ్ కార్డ్ & లోగో", icon: "fa-solid fa-id-card" }
+      labels: { en: "Product Label & Packaging", te: "లేబుల్ & ప్యాకేజింగ్", icon: "fa-solid fa-tags" },
+      logos: { en: "Logo & Poster", te: "లోగో & పోస్టర్", icon: "fa-solid fa-wand-magic-sparkles" }
     };
 
     let adminPin = sessionStorage.getItem("vm_admin_pin") || "";
@@ -644,6 +653,7 @@
       document.getElementById("fShortDescTe").value = s.shortDescTe || "";
       document.getElementById("fIncludes").value = Array.isArray(s.includes) ? s.includes.join(" || ") : "";
       document.getElementById("fInStock").value = s.inStock ? "true" : "false";
+      document.getElementById("fFullDesc").value = s.fullDesc || s.shortDesc || "";
 
       slotImages = [s.image || "", s.image2 || "", s.image3 || ""];
       [0, 1, 2].forEach((i) => {
@@ -683,7 +693,7 @@
         titleTe: document.getElementById("fTitleTe").value.trim() || document.getElementById("fTitle").value.trim(),
         shortDesc: document.getElementById("fShortDesc").value.trim(),
         shortDescTe: document.getElementById("fShortDescTe").value.trim() || document.getElementById("fShortDesc").value.trim(),
-        fullDesc: document.getElementById("fShortDesc").value.trim(),
+        fullDesc: document.getElementById("fFullDesc").value.trim() || document.getElementById("fShortDesc").value.trim(),
         size: document.getElementById("fSize").value.trim(),
         material: document.getElementById("fMaterial").value.trim(),
         turnaround: document.getElementById("fTurnaround").value.trim(),
