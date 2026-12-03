@@ -869,3 +869,34 @@ if ("serviceWorker" in navigator) {
     window.location.reload();
   });
 }
+
+function closeSampleModal() {
+  const modal = document.getElementById("sampleModal");
+  if (modal) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const closeBtn = document.getElementById("closeModalBtn");
+  const backdrop = document.getElementById("sampleModal");
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeSampleModal();
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeSampleModal();
+    });
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSampleModal();
+});
