@@ -4,7 +4,7 @@
 const SHOP_CONFIG = {
   shopName: "VEERABHADRA MUDRANAALAYA",
   whatsappNumber: "918332929932", // Replace with real 91 + 10-digit WhatsApp number
-  phoneDisplay: "+91 83332929932",
+  phoneDisplay: "+91 8332929932",
   address: "Majestic street, Kakinada, Andhra Pradesh",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
   scriptUrl: "https://script.google.com/macros/s/AKfycby4KCGp4FbJa0-CWeGgd1PTOMz85_LaGDsAbEMAwuBe4qjAejy6jTDhekL-PGnwqYVH/exec"
@@ -95,7 +95,11 @@ const I18N = {
     frmType: "Design Type",
     frmDetails: "Size / Quantity / Details",
     frmSubmit: "Send Details on WhatsApp",
-    floatChat: "Chat Now"
+    floatChat: "Chat Now",
+    statWed: "Weddings & Events Printed",
+    statBiz: "Business Bill Books & Flex",
+    statFast: "Urgent Flex & Card Delivery",
+    btnDirections: "Open Shop Directions in Google Maps"
   },
   te: {
     navServices: "సేవలు",
@@ -176,7 +180,11 @@ const I18N = {
     frmType: "డిజైన్ రకం",
     frmDetails: "సైజు / సంఖ్య / వివరాలు",
     frmSubmit: "WhatsApp లో వివరాలు పంపండి",
-    floatChat: "చాట్ చేయండి"
+    floatChat: "చాట్ చేయండి",
+    statWed: "వివాహ & వేడుక కార్డులు ప్రింట్ చేయబడ్డాయి",
+    statBiz: "వ్యాపార బిల్ బుక్స్ & ఫ్లెక్స్‌లు",
+    statFast: "అర్జంట్ ఫ్లెక్స్ & కార్డ్ డెలివరీ",
+    btnDirections: "గూగుల్ మ్యాప్స్‌లో షాప్ రూట్ చూడండి",
   }
 };
 
