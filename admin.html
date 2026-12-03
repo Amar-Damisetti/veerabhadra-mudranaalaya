@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel | VEERABHADRA MUDRANAALAYA</title>
+  <link rel="icon" type="image/png" href="vmicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +56,6 @@
     .btn-danger { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
     .btn-sm { padding: 7px 10px; font-size: 0.78rem; }
 
-    /* Admin Tabs */
     .admin-tabs {
       display: flex;
       gap: 8px;
@@ -81,7 +81,6 @@
       border-color: var(--primary);
     }
 
-    /* PIN Lock Screen */
     .lock-overlay {
       position: fixed; inset: 0; background: rgba(24, 24, 27, 0.88);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
@@ -100,9 +99,8 @@
       width: 100%; padding: 13px; border: 1.5px solid var(--border); border-radius: 11px;
       font-size: 1.2rem; text-align: center; letter-spacing: 6px; font-weight: 800; margin-bottom: 12px;
     }
-    .error-msg { color: #dc2626; font-size: 0.84rem; font-weight: 600; margin-top: 8px; min-height: 20px; }
+    .error-msg { color: #dc2626; font-size: 0.84rem; font-weight: 700; margin-top: 10px; min-height: 22px; }
 
-    /* Admin Layout */
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       padding: 20px; margin-top: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);
@@ -117,7 +115,6 @@
       border-radius: 10px; font-family: inherit; font-size: 15px; background: #fff;
     }
 
-    /* 3-Slot Multi-Photo Upload Grid */
     .multi-photo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -193,7 +190,7 @@
       <h2>VEERABHADRA Admin Lock</h2>
       <p>Enter your 4-digit shop PIN to manage samples, photos, and shop contact settings.</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" />
-      <button type="button" class="btn btn-primary" style="width: 100%;" id="unlockBtn" onclick="verifyAndUnlock(document.getElementById('pinInput').value.trim())">
+      <button type="button" class="btn btn-primary" style="width: 100%;" id="unlockBtn">
         <i class="fa-solid fa-unlock"></i> Unlock Dashboard
       </button>
       <div class="error-msg" id="pinError"></div>
@@ -223,10 +220,10 @@
 
     <!-- Navigation Tabs -->
     <div class="admin-tabs">
-      <button type="button" class="tab-btn active" id="tabCatalogBtn" onclick="switchAdminTab('catalog')">
+      <button type="button" class="tab-btn active" id="tabCatalogBtn">
         <i class="fa-solid fa-images"></i> Catalog & Photos
       </button>
-      <button type="button" class="tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">
+      <button type="button" class="tab-btn" id="tabSettingsBtn">
         <i class="fa-solid fa-sliders"></i> Shop Contact & Notice Banner
       </button>
     </div>
@@ -248,7 +245,7 @@
                 <option value="wedding">Marriage Cards (వివాహ శుభలేఖలు)</option>
                 <option value="billbook">Bill Books (బిల్ బుక్స్)</option>
                 <option value="flex">Flex & Banners (ఫ్లెక్స్ & బ్యానర్లు)</option>
-                <option value="branding">Visiting Cards & Logos (విజిటింగ్ కార్డులు)</option>
+                <option value="branding">Visiting Cards & Brochures (విజిటింగ్ కార్డులు)</option>
                 <option value="labels">Product Labels & Packaging (లేబుల్స్ & ప్యాకేజింగ్)</option>
                 <option value="logos">Logos & Social Media Posts (లోగోలు & పోస్టర్లు)</option>
               </select>
@@ -310,20 +307,20 @@
                 <div class="photo-slot">
                   <div class="photo-slot-title">Photo 1: Front / Cover</div>
                   <div class="slot-preview" id="slotPreview0">No photo</div>
-                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput0" onchange="handleSlotUpload(0, this)" />
-                  <button type="button" class="btn btn-danger btn-sm" id="slotClear0" style="display:none;" onclick="clearSlotPhoto(0)">Remove</button>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput0" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear0" style="display:none;">Remove</button>
                 </div>
                 <div class="photo-slot">
                   <div class="photo-slot-title">Photo 2: Inner / Back</div>
                   <div class="slot-preview" id="slotPreview1">Optional</div>
-                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput1" onchange="handleSlotUpload(1, this)" />
-                  <button type="button" class="btn btn-danger btn-sm" id="slotClear1" style="display:none;" onclick="clearSlotPhoto(1)">Remove</button>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput1" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear1" style="display:none;">Remove</button>
                 </div>
                 <div class="photo-slot">
                   <div class="photo-slot-title">Photo 3: Envelope / Detail</div>
                   <div class="slot-preview" id="slotPreview2">Optional</div>
-                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput2" onchange="handleSlotUpload(2, this)" />
-                  <button type="button" class="btn btn-danger btn-sm" id="slotClear2" style="display:none;" onclick="clearSlotPhoto(2)">Remove</button>
+                  <input type="file" accept="image/*" class="slot-file-input" id="slotInput2" />
+                  <button type="button" class="btn btn-danger btn-sm" id="slotClear2" style="display:none;">Remove</button>
                 </div>
               </div>
             </div>
@@ -357,7 +354,7 @@
       <section class="card">
         <h3><i class="fa-solid fa-store" style="color: var(--primary);"></i> Live Shop Contact & Notice Banner Settings</h3>
         <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 14px;">
-          Update the shop's WhatsApp number, Kakinada street address, Google Maps link, working hours, or top notice banner below. Changes apply immediately on the live website without touching VS Code.
+          Update the shop's WhatsApp number, Kakinada street address, Google Maps link, working hours, or top notice banner below. Changes apply immediately on the live website.
         </p>
         <form id="settingsForm">
           <div class="form-grid">
@@ -368,12 +365,12 @@
 
             <div class="form-group">
               <label for="stWhatsapp">WhatsApp Number (91 + 10 digits, no spaces)*</label>
-              <input type="text" id="stWhatsapp" placeholder="e.g. 919848012345" required />
+              <input type="text" id="stWhatsapp" placeholder="e.g. 918332929932" required />
             </div>
 
             <div class="form-group">
               <label for="stPhoneDisplay">Phone Number Display Format*</label>
-              <input type="text" id="stPhoneDisplay" placeholder="e.g. +91 98480 12345" required />
+              <input type="text" id="stPhoneDisplay" placeholder="e.g. +91 83329 29932" required />
             </div>
 
             <div class="form-group">
@@ -383,12 +380,12 @@
 
             <div class="form-group full">
               <label for="stAddress">Full Shop Address (Kakinada)*</label>
-              <input type="text" id="stAddress" placeholder="e.g. Near Temple Street, Main Road, Kakinada, AP 533001" required />
+              <input type="text" id="stAddress" placeholder="e.g. Majestic Street, Kakinada, Andhra Pradesh" required />
             </div>
 
             <div class="form-group full">
               <label for="stMapsUrl">Google Maps Share / Direction Link*</label>
-              <input type="url" id="stMapsUrl" placeholder="https://maps.app.goo.gl/..." required />
+              <input type="url" id="stMapsUrl" placeholder="https://www.google.com/maps/..." required />
             </div>
 
             <div class="form-group full">
@@ -415,29 +412,102 @@
     </div>
   </main>
 
-  <script src="script.js"></script>
   <script>
-    // Fallback config in case script.js is cached or delayed
-const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
-  shopName: "VEERABHADRA MUDRANAALAYA",
-  whatsappNumber: "918332929932",
-  phoneDisplay: "+91 83329 29932",
-  address: "Majestic Street, Kakinada, Andhra Pradesh",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
-  scriptUrl: "https://script.google.com/macros/s/AKfycby4KCGp4FbJa0-CWeGgd1PTOMz85_LaGDsAbEMAwuBe4qjAejy6jTDhekL-PGnwqYVH/exec"
-};
+    const ADMIN_SHOP_CONFIG = {
+      shopName: "VEERABHADRA MUDRANAALAYA",
+      whatsappNumber: "918332929932",
+      phoneDisplay: "+91 83329 29932",
+      address: "Majestic Street, Kakinada, Andhra Pradesh",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=VEERABHADRA+MUDRANAALAYA+Kakinada",
+      scriptUrl: "https://script.google.com/macros/s/AKfycby4KCGp4FbJa0-CWeGgd1PTOMz85_LaGDsAbEMAwuBe4qjAejy6jTDhekL-PGnwqYVH/exec"
+    };
+
     const CAT_META = {
       wedding: { en: "Marriage Card", te: "వివాహ శుభలేఖ", icon: "fa-solid fa-envelope-open-text" },
       billbook: { en: "Bill Book", te: "బిల్ బుక్", icon: "fa-solid fa-file-invoice-dollar" },
       flex: { en: "Flex & Banner", te: "ఫ్లెక్స్ & బ్యానర్", icon: "fa-solid fa-panorama" },
-      branding: { en: "Visiting Card & Logo", te: "విజిటింగ్ కార్డ్ & లోగో", icon: "fa-solid fa-id-card" }
+      branding: { en: "Visiting Card & Logo", te: "విజిటింగ్ కార్డ్ & లోగో", icon: "fa-solid fa-id-card" },
       labels: { en: "Product Label & Packaging", te: "లేబుల్ & ప్యాకేజింగ్", icon: "fa-solid fa-tags" },
       logos: { en: "Logo & Poster", te: "లోగో & పోస్టర్", icon: "fa-solid fa-wand-magic-sparkles" }
     };
 
+    const FALLBACK_SEED_SAMPLES = [
+      {
+        code: "WC-101", category: "wedding", categoryLabel: "Marriage Card", categoryLabelTe: "వివాహ శుభలేఖ",
+        title: "Royal Traditional Hindu Wedding Card", titleTe: "రాయల్ సంప్రదాయ హిందూ వివాహ శుభలేఖ",
+        shortDesc: "Gold-foil style border with Ganesha motif and custom Telugu/English text.",
+        shortDescTe: "వినాయకుడి బొమ్మ, గోల్డ్ బార్డర్ మరియు తెలుగు/ఇంగ్లీష్ అక్షరాలతో.",
+        fullDesc: "A classic traditional marriage invitation crafted with intricate border artwork, deity motifs, and multi-insert options for Muhurtham, Reception, and Dinner details.",
+        size: "9 x 6 inches (Custom sizes available)", material: "300 GSM Metallic / Textured Art Board",
+        turnaround: "2 to 3 Working Days", priceInfo: "Min. 100 Cards • Custom Quote on WhatsApp",
+        includes: ["Custom Telugu & English typography layout", "Matching envelope design included", "Free digital WhatsApp invitation image"],
+        icon: "fa-solid fa-envelope-open-text", image: "", inStock: true
+      },
+      {
+        code: "WC-102", category: "wedding", categoryLabel: "Marriage Card", categoryLabelTe: "వివాహ శుభలేఖ",
+        title: "Floral Engagement & Reception Invite", titleTe: "ఫ్లోరల్ నిశ్చితార్థం & రిసెప్షన్ కార్డ్",
+        shortDesc: "Clean modern layout suitable for both print cards and WhatsApp e-invites.",
+        shortDescTe: "ప్రింట్ కార్డులు మరియు WhatsApp డిజిటల్ ఇన్వైట్ రెండింటికీ అనుకూలం.",
+        fullDesc: "Elegant floral-themed invitation suitable for engagements, weddings, and housewarming ceremonies.",
+        size: "7 x 5 inches / Digital 9:16", material: "280 GSM Matte Ivory / Gloss Card",
+        turnaround: "1 to 2 Working Days", priceInfo: "Print + Digital Combo Available",
+        includes: ["Couple names & venue QR code map integration", "High-resolution PDF & image for WhatsApp sharing"],
+        icon: "fa-solid fa-heart", image: "", inStock: true
+      },
+      {
+        code: "BB-201", category: "billbook", categoryLabel: "Bill Book", categoryLabelTe: "బిల్ బుక్",
+        title: "GST Tax Invoice & Cash Memo Book", titleTe: "GST ట్యాక్స్ ఇన్వాయిస్ & క్యాష్ మెమో బుక్",
+        shortDesc: "A4/A5 duplicate & triplicate bill book layout with custom shop header and GST table.",
+        shortDescTe: "షాప్ పేరు, GST పట్టిక మరియు సీరియల్ నంబర్లతో A4/A5 బిల్ బుక్.",
+        fullDesc: "Professionally structured GST invoice and credit/cash bill books designed for retail stores, wholesalers, hardware shops, and agencies.",
+        size: "A4 (8.5 x 11 in) or A5 (5.5 x 8.5 in)", material: "60 GSM Maplitho / Carbonless NCR Paper",
+        turnaround: "3 to 4 Working Days", priceInfo: "Min. 5 Books (100 Sets per Book)",
+        includes: ["Custom GSTIN, HSN code & tax calculation columns", "Red serial numbering & perforation"],
+        icon: "fa-solid fa-file-invoice-dollar", image: "", inStock: true
+      },
+      {
+        code: "BB-202", category: "billbook", categoryLabel: "Bill Book", categoryLabelTe: "బిల్ బుక్",
+        title: "Medical / Retail Shop Receipt Pad", titleTe: "మెడికల్ / రిటైల్ షాప్ రసీదు పుస్తకం",
+        shortDesc: "Compact numbered receipt book design with terms, signature box, and logo.",
+        shortDescTe: "షాప్ లోగో, సీరియల్ నంబర్ మరియు సంతకం బాక్స్‌తో రసీదు ప్యాడ్.",
+        fullDesc: "Easy-to-fill receipt books, delivery challans, and order vouchers with clean spacing and strong binding.",
+        size: "1/8 Demy / Pocket Size", material: "58 GSM White + Colored Copy Sheets",
+        turnaround: "2 to 3 Working Days", priceInfo: "Min. 10 Pads • Bulk Discounts Available",
+        includes: ["Custom logo & watermark placement", "Strong cloth-bound binding"],
+        icon: "fa-solid fa-receipt", image: "", inStock: true
+      },
+      {
+        code: "FL-301", category: "flex", categoryLabel: "Flex & Banner", categoryLabelTe: "ఫ్లెక్స్ & బ్యానర్",
+        title: "Grand Shop Opening Flex & LED Board", titleTe: "షాప్ ఓపెనింగ్ ఫ్లెక్స్ & LED బోర్డు",
+        shortDesc: "High-contrast storefront banner layout designed for clear readability from a distance.",
+        shortDescTe: "దూరం నుండి కూడా స్పష్టంగా కనిపించే షాప్ బ్యానర్ మరియు హోర్డింగ్.",
+        fullDesc: "Bold, weather-resistant outdoor flex banners, inauguration hoardings, and backlit glow-sign boards.",
+        size: "Custom Feet (e.g., 10x4 ft, 12x6 ft, 20x10 ft)", material: "Star Flex / Normal Flex / Backlit Vinyl",
+        turnaround: "Same Day / 24 Hours", priceInfo: "Priced per Sq. Ft. • Instant WhatsApp Quote",
+        includes: ["High-resolution photo & product cutouts", "Eyelets / frame-ready margin finishing"],
+        icon: "fa-solid fa-panorama", image: "", inStock: true
+      },
+      {
+        code: "BR-401", category: "branding", categoryLabel: "Visiting Card & Logo", categoryLabelTe: "విజిటింగ్ కార్డ్ & లోగో",
+        title: "Double-Sided Business Visiting Card", titleTe: "డబుల్ సైడ్ బిజినెస్ విజిటింగ్ కార్డ్",
+        shortDesc: "Clean orange & white corporate card with QR code, location icon, and services list.",
+        shortDescTe: "QR కోడ్, లొకేషన్ మరియు సేవల వివరాలతో ఆకర్షణీయమైన విజిటింగ్ కార్డ్.",
+        fullDesc: "Standout single or double-sided business cards with matte/gloss lamination and scannable WhatsApp or Google Maps QR codes.",
+        size: "3.5 x 2 inches (Standard)", material: "350 GSM Art Card with Matte / Gloss Lamination",
+        turnaround: "2 Working Days", priceInfo: "Min. 500 or 1000 Cards",
+        includes: ["Front & back custom layout", "WhatsApp / Location QR code generation"],
+        icon: "fa-solid fa-id-card", image: "", inStock: true
+      }
+    ];
+
     let adminPin = sessionStorage.getItem("vm_admin_pin") || "";
     let slotImages = ["", "", ""];
     let sheetSamples = [];
+
+    function setStatus(msg) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = msg;
+    }
 
     function switchAdminTab(tab) {
       document.getElementById("catalogTabPanel").style.display = tab === "catalog" ? "block" : "none";
@@ -446,15 +516,11 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
       document.getElementById("tabSettingsBtn").classList.toggle("active", tab === "settings");
     }
 
-    function setStatus(msg) {
-      document.getElementById("syncStatusText").textContent = msg;
-    }
-
     function updateSlotUI(idx) {
-      const box = document.getElementById(`slotPreview${idx}`);
-      const clearBtn = document.getElementById(`slotClear${idx}`);
+      const box = document.getElementById("slotPreview" + idx);
+      const clearBtn = document.getElementById("slotClear" + idx);
       if (slotImages[idx]) {
-        box.innerHTML = `<img src="${slotImages[idx]}" alt="Photo ${idx + 1}" />`;
+        box.innerHTML = '<img src="' + slotImages[idx] + '" alt="Photo ' + (idx + 1) + '" />';
         clearBtn.style.display = "inline-flex";
       } else {
         box.textContent = idx === 0 ? "No photo" : "Optional";
@@ -466,9 +532,9 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
       const file = inputEl.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = function (ev) {
         const img = new Image();
-        img.onload = () => {
+        img.onload = function () {
           const canvas = document.createElement("canvas");
           const maxSide = 500;
           let w = img.width;
@@ -482,8 +548,7 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           slotImages[idx] = canvas.toDataURL("image/jpeg", 0.65);
           updateSlotUI(idx);
         };
@@ -494,19 +559,25 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
 
     function clearSlotPhoto(idx) {
       slotImages[idx] = "";
-      document.getElementById(`slotInput${idx}`).value = "";
+      document.getElementById("slotInput" + idx).value = "";
       updateSlotUI(idx);
     }
 
     async function verifyAndUnlock(pin) {
       const errEl = document.getElementById("pinError");
-      errEl.textContent = "Verifying PIN with Google Sheet...";
-      if (!ACTIVE_SHOP_CONFIG.scriptUrl || ACTIVE_SHOP_CONFIG.scriptUrl.includes("PASTE_YOUR")) {
-        errEl.textContent = "Paste your Google Apps Script Web App URL into ACTIVE_ACTIVE_ACTIVE_SHOP_CONFIG.scriptUrl in script.js first.";
+      const unlockBtn = document.getElementById("unlockBtn");
+      if (!pin) {
+        errEl.style.color = "#dc2626";
+        errEl.textContent = "Please enter your 4-digit PIN first.";
         return;
       }
+
+      errEl.style.color = "#ea580c";
+      errEl.textContent = "Verifying PIN with Google Sheet...";
+      if (unlockBtn) unlockBtn.disabled = true;
+
       try {
-        const res = await fetch(`${ACTIVE_SHOP_CONFIG.scriptUrl}?action=verifyPin&pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(ADMIN_SHOP_CONFIG.scriptUrl + "?action=verifyPin&pin=" + encodeURIComponent(pin));
         const data = await res.json();
         if (data.ok && data.valid) {
           adminPin = pin;
@@ -515,34 +586,19 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
           errEl.textContent = "";
           loadAdminData();
         } else {
+          errEl.style.color = "#dc2626";
           errEl.textContent = "Incorrect PIN. Check ADMIN_PIN in Code.gs.";
         }
       } catch (err) {
-        errEl.textContent = "Could not reach Google Sheet. Ensure Code.gs is deployed as a Web App (Anyone).";
+        errEl.style.color = "#dc2626";
+        errEl.textContent = "Connection failed: " + err.message;
+      } finally {
+        if (unlockBtn) unlockBtn.disabled = false;
       }
     }
 
-    document.getElementById("unlockBtn").addEventListener("click", () => {
-      verifyAndUnlock(document.getElementById("pinInput").value.trim());
-    });
-
-    document.getElementById("pinInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifyAndUnlock(e.target.value.trim());
-    });
-
-    document.getElementById("lockNowBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("vm_admin_pin");
-      adminPin = "";
-      document.getElementById("pinInput").value = "";
-      document.getElementById("lockOverlay").style.display = "flex";
-    });
-
-    if (adminPin) {
-      verifyAndUnlock(adminPin);
-    }
-
     function populateSettingsForm(st) {
-      const cfg = { ...SHOP_CONFIG, ...(st || {}) };
+      const cfg = Object.assign({}, ADMIN_SHOP_CONFIG, st || {});
       document.getElementById("stShopName").value = cfg.shopName || "VEERABHADRA MUDRANAALAYA";
       document.getElementById("stWhatsapp").value = cfg.whatsappNumber || "";
       document.getElementById("stPhoneDisplay").value = cfg.phoneDisplay || "";
@@ -556,100 +612,59 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
     async function loadAdminData() {
       setStatus("Loading samples & shop settings from Google Sheets...");
       try {
-        const res = await fetch(`${ACTIVE_SHOP_CONFIG.scriptUrl}?action=getSamples&t=${Date.now()}`);
+        const res = await fetch(ADMIN_SHOP_CONFIG.scriptUrl + "?action=getSamples&t=" + Date.now());
         const data = await res.json();
         if (data.ok) {
           sheetSamples = data.samples || [];
           renderAdminList();
           populateSettingsForm(data.settings);
-          setStatus(`Connected • ${sheetSamples.length} sample(s) & shop settings synced.`);
+          setStatus("Connected • " + sheetSamples.length + " sample(s) & shop settings synced.");
         }
       } catch (err) {
         setStatus("Error loading Google Sheet data.");
       }
     }
 
-    document.getElementById("settingsForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("saveSettingsBtn");
-      btn.disabled = true;
-      setStatus("Saving shop settings to Google Sheet...");
-
-      const settingsPayload = {
-        shopName: document.getElementById("stShopName").value.trim(),
-        whatsappNumber: document.getElementById("stWhatsapp").value.replace(/\D/g, ""),
-        phoneDisplay: document.getElementById("stPhoneDisplay").value.trim(),
-        workingHours: document.getElementById("stHours").value.trim(),
-        address: document.getElementById("stAddress").value.trim(),
-        mapsUrl: document.getElementById("stMapsUrl").value.trim(),
-        noticeText: document.getElementById("stNoticeText").value.trim(),
-        noticeActive: document.getElementById("stNoticeActive").value === "true"
-      };
-
-      try {
-        const res = await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
-          method: "POST",
-          body: JSON.stringify({ action: "saveSettings", pin: adminPin, settings: settingsPayload })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          setStatus("Shop contact details & banner saved to Google Sheets!");
-        } else {
-          setStatus("Failed to save settings: " + (data.error || "Unknown error"));
-        }
-      } catch (err) {
-        setStatus("Network error while saving shop settings.");
-      }
-      btn.disabled = false;
-    });
-
     function renderAdminList() {
       const list = document.getElementById("adminSamplesList");
       document.getElementById("sampleCount").textContent = sheetSamples.length;
       if (sheetSamples.length === 0) {
-        list.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">No samples in Google Sheet yet. Click <strong>Import 6 Default Samples</strong> above or add one using the form!</p>`;
+        list.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;">No samples in Google Sheet yet. Click <strong>Import 6 Default Samples</strong> above or add one using the form!</p>';
         return;
       }
-      list.innerHTML = sheetSamples.map((s) => {
+      list.innerHTML = sheetSamples.map(function (s) {
         const imgs = Array.isArray(s.images) ? s.images : [s.image, s.image2, s.image3].filter(Boolean);
-        return `
-        <div class="admin-item ${s.inStock ? "" : "hidden-item"}">
-          <div class="admin-item-top">
-            <div class="admin-thumb">
-              ${imgs[0] ? `<img src="${imgs[0]}" alt="${s.title}" />` : `<i class="${s.icon || "fa-solid fa-print"}"></i>`}
-            </div>
-            <div>
-              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px;">
-                <strong>${s.code}</strong>
-                <span class="pill ${s.inStock ? "pill-live" : "pill-hidden"}">
-                  ${s.inStock ? "IN STOCK" : "HIDDEN"}
-                </span>
-                <span class="pill pill-photos">${imgs.length} Photo${imgs.length === 1 ? "" : "s"}</span>
-              </div>
-              <div style="font-weight:700;font-size:0.9rem;">${s.title}</div>
-              <div style="font-size:0.78rem;color:var(--muted);">${s.priceInfo} • ${s.turnaround}</div>
-            </div>
-          </div>
-          <div class="admin-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editSample('${s.code}')">
-              <i class="fa-solid fa-pen"></i> Edit / Photos
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSampleStock('${s.code}', ${!s.inStock})">
-              <i class="fa-solid ${s.inStock ? "fa-eye-slash" : "fa-eye"}"></i> ${s.inStock ? "Hide" : "Show"}
-            </button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteSample('${s.code}')">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-        </div>
-      `;
+        const thumbHtml = imgs[0]
+          ? '<img src="' + imgs[0] + '" alt="' + s.title + '" />'
+          : '<i class="' + (s.icon || "fa-solid fa-print") + '"></i>';
+        return (
+          '<div class="admin-item ' + (s.inStock ? "" : "hidden-item") + '">' +
+            '<div class="admin-item-top">' +
+              '<div class="admin-thumb">' + thumbHtml + '</div>' +
+              '<div>' +
+                '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px;">' +
+                  '<strong>' + s.code + '</strong>' +
+                  '<span class="pill ' + (s.inStock ? "pill-live" : "pill-hidden") + '">' + (s.inStock ? "IN STOCK" : "HIDDEN") + '</span>' +
+                  '<span class="pill pill-photos">' + imgs.length + ' Photo(s)</span>' +
+                '</div>' +
+                '<div style="font-weight:700;font-size:0.9rem;">' + s.title + '</div>' +
+                '<div style="font-size:0.78rem;color:var(--muted);">' + s.priceInfo + ' • ' + s.turnaround + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="admin-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" onclick="editSample(\'' + s.code + '\')"><i class="fa-solid fa-pen"></i> Edit / Photos</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" onclick="toggleSampleStock(\'' + s.code + '\', ' + (!s.inStock) + ')"><i class="fa-solid ' + (s.inStock ? "fa-eye-slash" : "fa-eye") + '"></i> ' + (s.inStock ? "Hide" : "Show") + '</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="deleteSample(\'' + s.code + '\')"><i class="fa-solid fa-trash"></i></button>' +
+            '</div>' +
+          '</div>'
+        );
       }).join("");
     }
 
     function editSample(code) {
-      const s = sheetSamples.find((item) => item.code === code);
+      const s = sheetSamples.find(function (item) { return item.code === code; });
       if (!s) return;
-      document.getElementById("formHeading").textContent = `Editing Sample: ${s.code}`;
+      document.getElementById("formHeading").textContent = "Editing Sample: " + s.code;
       document.getElementById("fCode").value = s.code;
       document.getElementById("fCategory").value = s.category || "wedding";
       document.getElementById("fTitle").value = s.title || "";
@@ -660,82 +675,21 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
       document.getElementById("fPrice").value = s.priceInfo || "";
       document.getElementById("fShortDesc").value = s.shortDesc || "";
       document.getElementById("fShortDescTe").value = s.shortDescTe || "";
+      document.getElementById("fFullDesc").value = s.fullDesc || s.shortDesc || "";
       document.getElementById("fIncludes").value = Array.isArray(s.includes) ? s.includes.join(" || ") : "";
       document.getElementById("fInStock").value = s.inStock ? "true" : "false";
-      document.getElementById("fFullDesc").value = s.fullDesc || s.shortDesc || "";
 
       slotImages = [s.image || "", s.image2 || "", s.image3 || ""];
-      [0, 1, 2].forEach((i) => {
-        document.getElementById(`slotInput${i}`).value = "";
+      [0, 1, 2].forEach(function (i) {
+        document.getElementById("slotInput" + i).value = "";
         updateSlotUI(i);
       });
-
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("resetFormBtn").addEventListener("click", () => {
-      document.getElementById("sampleForm").reset();
-      document.getElementById("formHeading").textContent = "Add New Design Sample";
-      slotImages = ["", "", ""];
-      [0, 1, 2].forEach((i) => {
-        document.getElementById(`slotInput${i}`).value = "";
-        updateSlotUI(i);
-      });
-    });
-
-    document.getElementById("sampleForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("saveSampleBtn");
-      btn.disabled = true;
-      setStatus("Saving sample & photos to Google Sheet...");
-
-      const cat = document.getElementById("fCategory").value;
-      const meta = CAT_META[cat] || CAT_META.wedding;
-      const compactImages = slotImages.filter(Boolean);
-
-      const samplePayload = {
-        code: document.getElementById("fCode").value.trim().toUpperCase(),
-        category: cat,
-        categoryLabel: meta.en,
-        categoryLabelTe: meta.te,
-        title: document.getElementById("fTitle").value.trim(),
-        titleTe: document.getElementById("fTitleTe").value.trim() || document.getElementById("fTitle").value.trim(),
-        shortDesc: document.getElementById("fShortDesc").value.trim(),
-        shortDescTe: document.getElementById("fShortDescTe").value.trim() || document.getElementById("fShortDesc").value.trim(),
-        fullDesc: document.getElementById("fFullDesc").value.trim() || document.getElementById("fShortDesc").value.trim(),
-        size: document.getElementById("fSize").value.trim(),
-        material: document.getElementById("fMaterial").value.trim(),
-        turnaround: document.getElementById("fTurnaround").value.trim(),
-        priceInfo: document.getElementById("fPrice").value.trim(),
-        includes: document.getElementById("fIncludes").value.split("||").map((x) => x.trim()).filter(Boolean),
-        icon: meta.icon,
-        image: compactImages[0] || "",
-        images: compactImages,
-        inStock: document.getElementById("fInStock").value === "true"
-      };
-
-      try {
-        const res = await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
-          method: "POST",
-          body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: samplePayload })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          document.getElementById("resetFormBtn").click();
-          await loadAdminData();
-          setStatus(`Saved ${samplePayload.code} (${compactImages.length} photo(s)) to Google Sheets!`);
-        } else {
-          setStatus("Save failed: " + (data.error || "Unknown error"));
-        }
-      } catch (err) {
-        setStatus("Network error while saving to Google Sheet.");
-      }
-      btn.disabled = false;
-    });
-
     async function toggleSampleStock(code, newState) {
-      setStatus(`Updating stock visibility for ${code}...`);
-      await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
+      setStatus("Updating stock visibility for " + code + "...");
+      await fetch(ADMIN_SHOP_CONFIG.scriptUrl, {
         method: "POST",
         body: JSON.stringify({ action: "toggleStock", pin: adminPin, code: code, inStock: newState })
       });
@@ -743,25 +697,160 @@ const ACTIVE_SHOP_CONFIG = typeof SHOP_CONFIG !== "undefined" ? SHOP_CONFIG : {
     }
 
     async function deleteSample(code) {
-      if (!confirm(`Delete sample ${code} permanently from Google Sheets?`)) return;
-      setStatus(`Deleting ${code}...`);
-      await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
+      if (!confirm("Delete sample " + code + " permanently from Google Sheets?")) return;
+      setStatus("Deleting " + code + "...");
+      await fetch(ADMIN_SHOP_CONFIG.scriptUrl, {
         method: "POST",
         body: JSON.stringify({ action: "deleteSample", pin: adminPin, code: code })
       });
       await loadAdminData();
     }
 
-    document.getElementById("seedDefaultsBtn").addEventListener("click", async () => {
-      if (!confirm("Import the 6 built-in sample cards into your Google Sheet so you can edit or add photos to them?")) return;
-      for (const item of DEFAULT_SAMPLES) {
-        setStatus(`Importing ${item.code}...`);
-        await fetch(ACTIVE_SHOP_CONFIG.scriptUrl, {
-          method: "POST",
-          body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: { ...item, inStock: true } })
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("unlockBtn").addEventListener("click", function () {
+        verifyAndUnlock(document.getElementById("pinInput").value.trim());
+      });
+
+      document.getElementById("pinInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") verifyAndUnlock(e.target.value.trim());
+      });
+
+      document.getElementById("lockNowBtn").addEventListener("click", function () {
+        sessionStorage.removeItem("vm_admin_pin");
+        adminPin = "";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("lockOverlay").style.display = "flex";
+      });
+
+      document.getElementById("tabCatalogBtn").addEventListener("click", function () {
+        switchAdminTab("catalog");
+      });
+
+      document.getElementById("tabSettingsBtn").addEventListener("click", function () {
+        switchAdminTab("settings");
+      });
+
+      [0, 1, 2].forEach(function (idx) {
+        document.getElementById("slotInput" + idx).addEventListener("change", function () {
+          handleSlotUpload(idx, this);
         });
+        document.getElementById("slotClear" + idx).addEventListener("click", function () {
+          clearSlotPhoto(idx);
+        });
+      });
+
+      document.getElementById("resetFormBtn").addEventListener("click", function () {
+        document.getElementById("sampleForm").reset();
+        document.getElementById("formHeading").textContent = "Add New Design Sample";
+        slotImages = ["", "", ""];
+        [0, 1, 2].forEach(function (i) {
+          document.getElementById("slotInput" + i).value = "";
+          updateSlotUI(i);
+        });
+      });
+
+      document.getElementById("sampleForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById("saveSampleBtn");
+        btn.disabled = true;
+        setStatus("Saving sample & photos to Google Sheet...");
+
+        const cat = document.getElementById("fCategory").value;
+        const meta = CAT_META[cat] || CAT_META.wedding;
+        const compactImages = slotImages.filter(Boolean);
+
+        const samplePayload = {
+          code: document.getElementById("fCode").value.trim().toUpperCase(),
+          category: cat,
+          categoryLabel: meta.en,
+          categoryLabelTe: meta.te,
+          title: document.getElementById("fTitle").value.trim(),
+          titleTe: document.getElementById("fTitleTe").value.trim() || document.getElementById("fTitle").value.trim(),
+          shortDesc: document.getElementById("fShortDesc").value.trim(),
+          shortDescTe: document.getElementById("fShortDescTe").value.trim() || document.getElementById("fShortDesc").value.trim(),
+          fullDesc: document.getElementById("fFullDesc").value.trim() || document.getElementById("fShortDesc").value.trim(),
+          size: document.getElementById("fSize").value.trim(),
+          material: document.getElementById("fMaterial").value.trim(),
+          turnaround: document.getElementById("fTurnaround").value.trim(),
+          priceInfo: document.getElementById("fPrice").value.trim(),
+          includes: document.getElementById("fIncludes").value.split("||").map(function (x) { return x.trim(); }).filter(Boolean),
+          icon: meta.icon,
+          image: compactImages[0] || "",
+          images: compactImages,
+          inStock: document.getElementById("fInStock").value === "true"
+        };
+
+        try {
+          const res = await fetch(ADMIN_SHOP_CONFIG.scriptUrl, {
+            method: "POST",
+            body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: samplePayload })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            document.getElementById("resetFormBtn").click();
+            await loadAdminData();
+            setStatus("Saved " + samplePayload.code + " (" + compactImages.length + " photo(s)) to Google Sheets!");
+          } else {
+            setStatus("Save failed: " + (data.error || "Unknown error"));
+          }
+        } catch (err) {
+          setStatus("Network error while saving to Google Sheet.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("settingsForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const btn = document.getElementById("saveSettingsBtn");
+        btn.disabled = true;
+        setStatus("Saving shop settings to Google Sheet...");
+
+        const settingsPayload = {
+          shopName: document.getElementById("stShopName").value.trim(),
+          whatsappNumber: document.getElementById("stWhatsapp").value.replace(/\D/g, ""),
+          phoneDisplay: document.getElementById("stPhoneDisplay").value.trim(),
+          workingHours: document.getElementById("stHours").value.trim(),
+          address: document.getElementById("stAddress").value.trim(),
+          mapsUrl: document.getElementById("stMapsUrl").value.trim(),
+          noticeText: document.getElementById("stNoticeText").value.trim(),
+          noticeActive: document.getElementById("stNoticeActive").value === "true"
+        };
+
+        try {
+          const res = await fetch(ADMIN_SHOP_CONFIG.scriptUrl, {
+            method: "POST",
+            body: JSON.stringify({ action: "saveSettings", pin: adminPin, settings: settingsPayload })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            setStatus("Shop contact details & banner saved to Google Sheets!");
+          } else {
+            setStatus("Failed to save settings: " + (data.error || "Unknown error"));
+          }
+        } catch (err) {
+          setStatus("Network error while saving shop settings.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("seedDefaultsBtn").addEventListener("click", async function () {
+        if (!confirm("Import the 6 built-in sample cards into your Google Sheet?")) return;
+        for (let i = 0; i < FALLBACK_SEED_SAMPLES.length; i++) {
+          const item = FALLBACK_SEED_SAMPLES[i];
+          setStatus("Importing " + item.code + "...");
+          await fetch(ADMIN_SHOP_CONFIG.scriptUrl, {
+            method: "POST",
+            body: JSON.stringify({ action: "saveSample", pin: adminPin, sample: item })
+          });
+        }
+        await loadAdminData();
+      });
+
+      if (adminPin) {
+        verifyAndUnlock(adminPin);
       }
-      await loadAdminData();
     });
   </script>
 </body>
